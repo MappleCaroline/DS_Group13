@@ -291,6 +291,41 @@
                 font-size: 17px;
             }
         }
+        /*Hide Google Translate Banner*/
+        .skiptranslate iframe.goog-te-banner-frame {
+            display: none !important;
+        }
+
+        /*
+        !important : to override default styles */
+        .goog-te-gadget-simple {
+            background-color: #ffffff !important;
+            border: 1px solid #e9e9e9 !important;
+            border-radius: 12px !important;
+            padding: 8px 12px !important;
+            font-size: 11px !important;
+            font-weight: bold !important;
+            color: #777777 !important;
+            letter-spacing: 2px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            cursor: pointer !important;
+            transition: all 0.2s ease !important;
+        }
+        .goog-te-gadget-simple:hover {
+            background-color: #ffd43b !important;
+            border-color: #222222 !important;
+        }
+
+        /*hide google translate elements*/
+        .goog-te-gadget-icon,
+        .goog-te-gadget-simple span[style*="border-left"] {
+            display: none !important;
+        }
+
+         body {
+            top: 0px !important;
+        }
     </style>
 </head>
 
@@ -299,6 +334,9 @@
     <header class="navbar">
         <div class="logo">FIND<span>.</span></div>
         <div class="nav-text">DISCOVER MORE.</div>
+        <!-- Google Translate Element(free): will create the translation dropdown 
+         會提供下拉選單的google免費官方外掛!-->
+        <div id = "google_translate_element"></div>
     </header>
 
     <main class="container">
@@ -461,5 +499,15 @@
         });
     </script>
 
+    <!-- Google Translate Element support hundreds of language interface-->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit&hl=en"></script>
 </body>
 </html>
