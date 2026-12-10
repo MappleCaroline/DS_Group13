@@ -13,6 +13,11 @@ based on their available ingredients.
 - Related Keywords
 - Web and Mobile Interface
 
+## Side Functions
+
+- Multilingual Search
+- multilingual webpage
+
 ## Status
 
 Under development.
