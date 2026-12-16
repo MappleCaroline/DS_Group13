@@ -17,6 +17,7 @@
     --brown: #59463f;
     --muted: #9d8880;
     --white: #ffffff;
+    --green: #9bb99b;
 }
 
 * {
@@ -25,9 +26,7 @@
     padding: 0;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     background: var(--cream);
@@ -50,9 +49,7 @@ header {
     color: var(--pink-dark);
 }
 
-.logo span {
-    color: var(--brown);
-}
+.logo span { color: var(--brown); }
 
 nav a {
     text-decoration: none;
@@ -62,9 +59,7 @@ nav a {
     font-weight: 600;
 }
 
-nav a:hover {
-    color: var(--pink-dark);
-}
+nav a:hover { color: var(--pink-dark); }
 
 .hero {
     text-align: center;
@@ -85,9 +80,7 @@ nav a:hover {
     margin: 15px 0;
 }
 
-.hero h1 span {
-    color: var(--pink-dark);
-}
+.hero h1 span { color: var(--pink-dark); }
 
 .hero p {
     color: var(--muted);
@@ -113,16 +106,41 @@ nav a:hover {
     margin-bottom: 25px;
 }
 
-.fridge-section {
-    padding: 25px 0 55px;
+button {
+    border: none;
+    border-radius: 11px;
+    background: var(--pink);
+    color: white;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    transition: .2s;
 }
 
-.fridge-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-    align-items: stretch;
+button:hover {
+    background: var(--pink-dark);
+    transform: translateY(-2px);
 }
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+input, select {
+    border: 1px solid #eadbd5;
+    background: #fffaf8;
+    border-radius: 11px;
+    padding: 12px;
+    color: var(--brown);
+    font-family: inherit;
+    outline: none;
+    min-width: 0;
+}
+
+input:focus, select:focus { border-color: var(--pink); }
 
 .panel {
     background: white;
@@ -130,6 +148,117 @@ nav a:hover {
     border-radius: 22px;
     padding: 25px;
     box-shadow: 0 8px 25px rgba(100,65,50,.04);
+}
+
+/* HERO FEATURE */
+
+.mystery-section {
+    padding: 10px 0 55px;
+}
+
+.mystery-box {
+    background: linear-gradient(135deg, #fff0f3, #fff8ed);
+    border: 1px solid #f3dfe0;
+    border-radius: 25px;
+    padding: 35px 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.mystery-label {
+    color: var(--pink-dark);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.mystery-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.mystery-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.draw-button {
+    margin-top: 20px;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    box-shadow: 0 5px 15px #d9829b33;
+}
+
+.draw-result {
+    max-width: 620px;
+    margin: 25px auto 0;
+    background: white;
+    border: 1px solid #f0dfe0;
+    border-radius: 20px;
+    padding: 25px;
+    display: none;
+    animation: popIn .35s ease;
+}
+
+.draw-result.show { display: block; }
+
+.draw-food {
+    font-size: 54px;
+    margin-bottom: 10px;
+}
+
+.draw-result h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.draw-meta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.pill {
+    background: #fff0f3;
+    color: #b87588;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.draw-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.secondary-button {
+    background: #eee4df;
+    color: #725d55;
+}
+
+.secondary-button:hover { background: #dfd0c9; }
+
+/* FRIDGE */
+
+.fridge-section { padding: 25px 0 55px; }
+
+.fridge-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
 }
 
 .ingredient-grid {
@@ -158,19 +287,14 @@ nav a:hover {
 
 .ingredient .emoji {
     display: block;
-    font-family: "Apple Color Emoji",
-                 "Segoe UI Emoji",
-                 "Noto Color Emoji",
-                 sans-serif;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
     font-size: 32px;
     line-height: 1.4;
     margin-bottom: 7px;
     transition: .3s;
 }
 
-.ingredient:hover .emoji {
-    transform: scale(1.3) rotate(8deg);
-}
+.ingredient:hover .emoji { transform: scale(1.3) rotate(8deg); }
 
 .ingredient span:last-child {
     font-size: 11px;
@@ -183,46 +307,7 @@ nav a:hover {
     margin-top: 17px;
 }
 
-input, select {
-    border: 1px solid #eadbd5;
-    background: #fffaf8;
-    border-radius: 11px;
-    padding: 12px;
-    color: var(--brown);
-    font-family: inherit;
-    outline: none;
-    min-width: 0;
-}
-
-input:focus, select:focus {
-    border-color: var(--pink);
-}
-
-.add-custom input {
-    flex: 1;
-    width: 100%;
-}
-
-button {
-    border: none;
-    border-radius: 11px;
-    background: var(--pink);
-    color: white;
-    padding: 11px 16px;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: 700;
-    transition: .2s;
-}
-
-button:hover {
-    background: var(--pink-dark);
-    transform: translateY(-2px);
-}
-
-/* ================================
-   INTERACTIVE LITTLE FRIDGE
-================================ */
+.add-custom input { flex: 1; width: 100%; }
 
 .fridge-box {
     background: #fff4f1;
@@ -251,8 +336,6 @@ button:hover {
     margin-bottom: 15px;
 }
 
-/* Fridge scene */
-
 .fridge-scene {
     width: 290px;
     max-width: 100%;
@@ -268,13 +351,9 @@ button:hover {
     background: linear-gradient(135deg, #fffdfd, #f9eeee);
     border: 5px solid #e7c8c5;
     border-radius: 23px;
-    box-shadow:
-        7px 9px 0 #efd9d5,
-        0 15px 25px rgba(120,75,70,.10);
+    box-shadow: 7px 9px 0 #efd9d5, 0 15px 25px rgba(120,75,70,.10);
     overflow: hidden;
 }
-
-/* Inside of fridge */
 
 .fridge-interior {
     position: absolute;
@@ -302,9 +381,6 @@ button:hover {
     margin-bottom: 10px;
 }
 
-/* Shelves */
-
-
 .fridge-shelf {
     width: 100%;
     min-height: 55px;
@@ -318,8 +394,9 @@ button:hover {
     gap: 5px;
     padding: 5px;
     position: relative;
-    overflow: visible;
 }
+
+.fridge-shelf:last-child { border-bottom: none; }
 
 .inside-item {
     flex: 0 0 43px;
@@ -327,7 +404,7 @@ button:hover {
     min-height: 42px;
     border: 1px solid #f1d8d9;
     background: #fff;
-    color: #59463f;
+    color: var(--brown);
     border-radius: 9px;
     padding: 3px;
     display: flex;
@@ -336,43 +413,11 @@ button:hover {
     justify-content: center;
     gap: 1px;
     box-shadow: 0 2px 4px rgba(100,60,60,.06);
+    cursor: pointer;
     animation: popIn .3s ease;
 }
 
-
-.fridge-shelf:last-child {
-    border-bottom: none;
-}
-
-.shelf-decoration {
-    font-size: 17px;
-    opacity: .5;
-}
-
-/* Ingredients inside the fridge */
-
-.inside-item {
-    border: 1px solid #f1d8d9;
-    background: #fff;
-    color: var(--brown);
-    border-radius: 10px;
-    min-width: 48px;
-    min-height: 39px;
-    padding: 4px 5px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1px;
-    box-shadow: 0 2px 4px rgba(100,60,60,.06);
-    cursor: default;
-    animation: popIn .3s ease;
-}
-
-.inside-item .food-emoji {
-    font-size: 18px;
-    line-height: 1.2;
-}
+.inside-item .food-emoji { font-size: 18px; line-height: 1.2; }
 
 .inside-item .food-name {
     font-size: 8px;
@@ -383,25 +428,12 @@ button:hover {
     white-space: nowrap;
 }
 
-@keyframes popIn {
-    from {
-        opacity: 0;
-        transform: scale(.6) translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
-
 .interior-empty {
     font-size: 10px;
     color: #bd9b9b;
     line-height: 1.5;
     padding: 8px;
 }
-
-/* Door */
 
 .fridge-door {
     position: absolute;
@@ -412,15 +444,8 @@ button:hover {
     z-index: 5;
     border: 5px solid #e5c3c1;
     border-radius: 19px;
-    background: linear-gradient(
-        135deg,
-        #fffefe 0%,
-        #fff7f6 55%,
-        #f8e9e8 100%
-    );
-    box-shadow:
-        inset -5px 0 8px rgba(190,140,140,.08),
-        5px 5px 0 #f0d8d5;
+    background: linear-gradient(135deg, #fffefe 0%, #fff7f6 55%, #f8e9e8 100%);
+    box-shadow: inset -5px 0 8px rgba(190,140,140,.08), 5px 5px 0 #f0d8d5;
     transform-origin: left center;
     transform: rotateY(0deg);
     transition: transform .85s cubic-bezier(.2,.75,.25,1);
@@ -433,17 +458,8 @@ button:hover {
     padding: 20px;
 }
 
-.fridge-door:hover {
-    background: linear-gradient(
-        135deg,
-        #ffffff,
-        #fff0f2
-    );
-}
-
-.fridge-door.open {
-    transform: rotateY(-112deg);
-}
+.fridge-door:hover { background: linear-gradient(135deg, #ffffff, #fff0f2); }
+.fridge-door.open { transform: rotateY(-112deg); }
 
 .door-decoration {
     position: absolute;
@@ -466,10 +482,7 @@ button:hover {
     box-shadow: 0 65px 0 #e8c5c3;
 }
 
-.door-flower {
-    font-size: 33px;
-    margin-bottom: 8px;
-}
+.door-flower { font-size: 33px; margin-bottom: 8px; }
 
 .door-text {
     font-family: 'Playfair Display', serif;
@@ -490,8 +503,6 @@ button:hover {
     min-height: 16px;
 }
 
-/* Fridge actions */
-
 .fridge-actions {
     display: flex;
     justify-content: center;
@@ -505,9 +516,122 @@ button:hover {
     color: #725d55;
 }
 
-.clear-btn:hover {
-    background: #d9c4bc;
+.clear-btn:hover { background: #d9c4bc; }
+
+/* RECIPE DETAILS */
+
+.details-section { padding: 45px 0 65px; }
+
+.detail-card {
+    background: white;
+    border: 1px solid #f0e3df;
+    border-radius: 22px;
+    padding: 28px;
+    margin-top: 20px;
+    display: none;
+    animation: popIn .3s ease;
 }
+
+.detail-card.show { display: block; }
+
+.detail-top {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    border-bottom: 1px solid #f2e8e3;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.detail-emoji {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    border-radius: 20px;
+    background: #fff0f3;
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+}
+
+.detail-top h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.detail-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.detail-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.detail-columns h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 13px;
+}
+
+.detail-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.detail-list li {
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 9px 11px;
+    background: #fff8f6;
+    border-radius: 10px;
+}
+
+.detail-list label {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    cursor: pointer;
+}
+
+.detail-list input {
+    accent-color: var(--pink-dark);
+    margin-top: 3px;
+}
+
+.detail-list input:checked + span {
+    text-decoration: line-through;
+    color: #b8aaa5;
+}
+
+.progress-wrap {
+    margin-top: 20px;
+    background: #f7eeeb;
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: var(--pink);
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.progress-text {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+/* SEARCH */
 
 .search-section {
     padding: 45px 0 75px;
@@ -523,18 +647,17 @@ button:hover {
 
 .filters {
     display: grid;
-    grid-template-columns: 1fr 1fr auto;
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
     margin-top: 20px;
 }
 
-.filters select {
-    width: 100%;
-}
+.filters select { width: 100%; }
 
 .search-button {
     padding: 12px 25px;
     white-space: nowrap;
+    grid-column: 1 / -1;
 }
 
 .search-status {
@@ -575,7 +698,6 @@ button:hover {
     background: #fff0f3;
     display: grid;
     place-items: center;
-    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
     font-size: 23px;
     margin-bottom: 13px;
 }
@@ -619,9 +741,7 @@ button:hover {
     font-weight: 700;
 }
 
-.recipe-link:hover {
-    background: var(--pink-dark);
-}
+.recipe-link:hover { background: var(--pink-dark); }
 
 .loading, .no-results {
     text-align: center;
@@ -637,42 +757,26 @@ footer {
     color: var(--muted);
 }
 
-@media(max-width: 750px) {
-    header {
-        padding: 18px 5%;
-    }
-
-    nav a {
-        margin-left: 10px;
-        font-size: 11px;
-    }
-
-    .container {
-        width: 92%;
-    }
-
-    .fridge-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .filters {
-        grid-template-columns: 1fr;
-    }
-
-    .recipe-grid {
-        grid-template-columns: 1fr;
-    }
+@keyframes popIn {
+    from { opacity: 0; transform: scale(.6) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-@media(max-width: 400px) {
-    .ingredient-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+@media(max-width: 750px) {
+    header { padding: 18px 5%; }
+    nav a { margin-left: 10px; font-size: 11px; }
+    .container { width: 92%; }
+    .fridge-layout { grid-template-columns: 1fr; }
+    .recipe-grid { grid-template-columns: 1fr; }
+    .detail-columns { grid-template-columns: 1fr; }
+}
 
-    .fridge-scene {
-        width: 255px;
-        height: 310px;
-    }
+@media(max-width: 500px) {
+    .ingredient-grid { grid-template-columns: repeat(3, 1fr); }
+    .fridge-scene { width: 255px; height: 310px; }
+    .filters { grid-template-columns: 1fr; }
+    .detail-top { align-items: flex-start; }
+    .detail-top h3 { font-size: 22px; }
 }
 </style>
 </head>
@@ -682,6 +786,7 @@ footer {
 <header>
     <div class="logo">The Little <span>Recipe Club ♡</span></div>
     <nav>
+        <a href="#mystery">Surprise Me</a>
         <a href="#fridge">My Fridge</a>
         <a href="#recipes">Recipes</a>
     </nav>
@@ -694,13 +799,41 @@ footer {
     and let us find something delicious for you!</p>
 </section>
 
+<!-- MYSTERY MEAL -->
+
+<section class="mystery-section container" id="mystery">
+    <div class="mystery-box">
+        <div class="mystery-label">♡ Feeling indecisive? ♡</div>
+        <h2>Let the kitchen decide!</h2>
+        <p>Not sure what to cook today? Let us surprise you<br>
+        with a yummy meal idea.</p>
+
+        <button class="draw-button" onclick="drawMeal()">
+            🎲 Draw a Meal
+        </button>
+
+        <div class="draw-result" id="drawResult">
+            <div class="draw-food" id="drawEmoji">🥔</div>
+            <h3 id="drawName">Mashed Potatoes</h3>
+            <p id="drawDescription"></p>
+
+            <div class="draw-meta" id="drawMeta"></div>
+
+            <div class="draw-actions">
+                <button onclick="openDrawDetails()">View Recipe ♡</button>
+                <button class="secondary-button" onclick="drawMeal()">🔄 Draw Again</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FRIDGE -->
+
 <section class="fridge-section container" id="fridge">
     <h2 class="section-title">Your Little Kitchen 🥣</h2>
     <p class="section-subtitle">Choose ingredients to add them to your fridge.</p>
 
     <div class="fridge-layout">
-
-        <!-- AVAILABLE INGREDIENTS -->
 
         <div class="panel">
             <h3 style="margin-bottom:18px;font-family:'Playfair Display',serif;">
@@ -715,78 +848,38 @@ footer {
             </div>
         </div>
 
-        <!-- INTERACTIVE FRIDGE -->
-
         <div class="panel">
             <div class="fridge-box">
-
                 <div class="fridge-heading">My Little Fridge</div>
 
-                <div class="fridge-count" id="fridgeCount">
-                    0 ingredients inside
-                </div>
+                <div class="fridge-count" id="fridgeCount">0 ingredients inside</div>
 
                 <div class="fridge-instruction">
                     Your ingredients are waiting inside ♡
                 </div>
 
                 <div class="fridge-scene">
-
                     <div class="fridge-body">
-
                         <div class="fridge-interior">
-
                             <div class="interior-light"></div>
+                            <div class="interior-label">Fresh & Lovely ♡</div>
 
-                            <div class="interior-label">
-                                Fresh & Lovely ♡
-                            </div>
-
-                            <div class="fridge-shelf" id="shelf1">
-                                <span class="shelf-decoration">🥬</span>
-                            </div>
-
-                            <div class="fridge-shelf" id="shelf2">
-                                <span class="shelf-decoration">🍓</span>
-                            </div>
-
-                            <div class="fridge-shelf" id="shelf3">
-                                <span class="shelf-decoration">🥛</span>
-                            </div>
-
-                            <div class="fridge-shelf" id="shelf4">
-                                <span class="shelf-decoration">🧀</span>
-                            </div>
-
+                            <div class="fridge-shelf" id="shelf1"></div>
+                            <div class="fridge-shelf" id="shelf2"></div>
+                            <div class="fridge-shelf" id="shelf3"></div>
+                            <div class="fridge-shelf" id="shelf4"></div>
                         </div>
-
                     </div>
 
-                    <!-- Click this door to open or close -->
-
-                    <button
-                        type="button"
-                        class="fridge-door"
-                        id="fridgeDoor"
-                        onclick="toggleFridge()"
-                        aria-label="Open or close the fridge"
-                        aria-expanded="false"
-                    >
+                    <button type="button" class="fridge-door" id="fridgeDoor"
+                        onclick="toggleFridge()" aria-label="Open or close the fridge"
+                        aria-expanded="false">
                         <div class="door-flower">🌷</div>
-
-                        <div class="door-text">
-                            Little Fridge
-                        </div>
-
-                        <div class="door-small-text">
-                            Click to open ♡
-                        </div>
-
+                        <div class="door-text">Little Fridge</div>
+                        <div class="door-small-text">Click to open ♡</div>
                         <div class="door-decoration"></div>
-
                         <div class="door-handle"></div>
                     </button>
-
                 </div>
 
                 <div class="open-hint" id="openHint">
@@ -794,20 +887,59 @@ footer {
                 </div>
 
                 <div class="fridge-actions">
-                    <button class="clear-btn" onclick="clearFridge()">
-                        Clear all
-                    </button>
-
-                    <button onclick="goToRecipes()">
-                        Find recipes ♡
-                    </button>
+                    <button class="clear-btn" onclick="clearFridge()">Clear all</button>
+                    <button onclick="goToRecipes()">Find recipes ♡</button>
                 </div>
+            </div>
+        </div>
+    </div>
+</section>
 
+<!-- RECIPE DETAILS -->
+
+<section class="details-section container" id="details">
+    <h2 class="section-title">Your Cooking Corner 🍳</h2>
+    <p class="section-subtitle">Choose a recipe to see its ingredients and cooking steps.</p>
+
+    <div class="detail-card" id="detailCard">
+        <div class="detail-top">
+            <div class="detail-emoji" id="detailEmoji">🥔</div>
+            <div>
+                <h3 id="detailName">Mashed Potatoes</h3>
+                <p class="detail-description" id="detailDescription"></p>
+                <div class="draw-meta" id="detailMeta" style="justify-content:flex-start"></div>
             </div>
         </div>
 
+        <div class="detail-columns">
+            <div>
+                <h4>🛒 Ingredients</h4>
+                <ul class="detail-list" id="detailIngredients"></ul>
+            </div>
+
+            <div>
+                <h4>👩🏻‍🍳 Cooking Steps</h4>
+                <ul class="detail-list" id="detailSteps"></ul>
+            </div>
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">0% completed</div>
+
+        <div class="draw-actions">
+            <button class="secondary-button" onclick="resetChecklist()">Reset checklist</button>
+            <button onclick="markCookingDone()">Finish cooking ♡</button>
+        </div>
+    </div>
+
+    <div class="no-results" id="detailPlaceholder">
+        Pick a meal from Mystery Meal or click a recipe to start cooking! ♡
     </div>
 </section>
+
+<!-- SEARCH RECIPES -->
 
 <section class="search-section" id="recipes">
 <div class="container">
@@ -818,13 +950,9 @@ footer {
     </p>
 
     <div class="search-panel">
-
-        <h3 style="font-family:'Playfair Display',serif;">
-            Customize your meal
-        </h3>
+        <h3 style="font-family:'Playfair Display',serif;">Customize your meal</h3>
 
         <div class="filters">
-
             <select id="cuisine">
                 <option value="">Any cuisine</option>
                 <option value="Italian">Italian</option>
@@ -843,16 +971,29 @@ footer {
                 <option value="45 minutes">Under 45 minutes</option>
             </select>
 
+            <select id="budget">
+                <option value="">Any budget</option>
+                <option value="budget friendly">Budget friendly</option>
+                <option value="moderate budget">Moderate budget</option>
+            </select>
+
+            <select id="equipment">
+                <option value="">Any cooking equipment</option>
+                <option value="stovetop">Stovetop</option>
+                <option value="microwave">Microwave</option>
+                <option value="rice cooker">Rice cooker</option>
+                <option value="air fryer">Air fryer</option>
+                <option value="no cooking">No cooking required</option>
+            </select>
+
             <button class="search-button" onclick="searchRecipes()">
                 Find Recipes ♡
             </button>
-
         </div>
 
         <div class="search-status" id="searchStatus">
             Your fridge ingredients will be used to find recipes.
         </div>
-
     </div>
 
     <h3 class="results-heading">Your Recipe Discoveries ✨</h3>
@@ -862,19 +1003,14 @@ footer {
             Your next favorite meal is waiting here! ♡
         </div>
     </div>
-
 </div>
 </section>
 
-<footer>
-    Made with ♡ at The Little Recipe Club
-</footer>
+<footer>Made with ♡ at The Little Recipe Club</footer>
 
 <script>
 
-/* ================================
-   INGREDIENT DATA
-================================ */
+/* INGREDIENT DATA */
 
 const defaultIngredients = [
     {name:"Egg", emoji:"🥚"},
@@ -899,9 +1035,342 @@ const defaultIngredients = [
     {name:"Banana", emoji:"🍌"}
 ];
 
-/* ================================
-   FRIDGE STORAGE
-================================ */
+/* BUILT-IN RECIPE COLLECTION */
+
+const mealIdeas = [
+    {
+        name:"Mashed Potatoes",
+        emoji:"🥔",
+        time:30,
+        cuisine:"Western",
+        budget:"Budget friendly",
+        equipment:"Stovetop",
+        description:"Creamy, buttery mashed potatoes. A simple and comforting side dish!",
+        ingredients:[
+            "3 medium potatoes",
+            "2 tablespoons butter",
+            "1/4 cup milk",
+            "A pinch of salt",
+            "A little black pepper"
+        ],
+        steps:[
+            "Wash, peel and cut the potatoes into small pieces.",
+            "Boil the potatoes for about 15–20 minutes until soft.",
+            "Drain the water carefully.",
+            "Mash the potatoes until smooth.",
+            "Add butter, milk, salt and pepper.",
+            "Mix well and serve warm!"
+        ]
+    },
+    {
+        name:"Garlic Butter Pasta",
+        emoji:"🍝",
+        time:20,
+        cuisine:"Italian",
+        budget:"Budget friendly",
+        equipment:"Stovetop",
+        description:"A quick pasta with fragrant garlic and buttery sauce.",
+        ingredients:[
+            "150g pasta",
+            "2 cloves garlic",
+            "2 tablespoons butter",
+            "Salt and pepper",
+            "Parmesan cheese (optional)"
+        ],
+        steps:[
+            "Boil pasta in salted water until cooked.",
+            "Mince the garlic.",
+            "Melt butter in a pan.",
+            "Add garlic and cook until fragrant.",
+            "Add pasta and a little pasta water.",
+            "Season and mix before serving."
+        ]
+    },
+    {
+        name:"Egg Fried Rice",
+        emoji:"🍳",
+        time:15,
+        cuisine:"Chinese",
+        budget:"Budget friendly",
+        equipment:"Stovetop",
+        description:"A quick and delicious way to use leftover rice and eggs.",
+        ingredients:[
+            "1 bowl cooked rice",
+            "1 egg",
+            "1 clove garlic",
+            "1 tablespoon cooking oil",
+            "Soy sauce",
+            "Spring onion (optional)"
+        ],
+        steps:[
+            "Crack the egg into a bowl and beat it.",
+            "Heat oil in a pan.",
+            "Scramble the egg until almost cooked.",
+            "Add garlic and cooked rice.",
+            "Add soy sauce and stir-fry.",
+            "Garnish and serve!"
+        ]
+    },
+    {
+        name:"Korean Egg Rice",
+        emoji:"🍚",
+        time:10,
+        cuisine:"Korean",
+        budget:"Budget friendly",
+        equipment:"Stovetop",
+        description:"A simple rice bowl with egg, sesame oil and soy sauce.",
+        ingredients:[
+            "1 bowl cooked rice",
+            "1 egg",
+            "1 teaspoon sesame oil",
+            "1 teaspoon soy sauce",
+            "Sesame seeds"
+        ],
+        steps:[
+            "Cook the egg sunny-side up or scrambled.",
+            "Place warm rice in a bowl.",
+            "Add the egg on top.",
+            "Drizzle with sesame oil and soy sauce.",
+            "Sprinkle sesame seeds and enjoy."
+        ]
+    },
+    {
+        name:"Japanese Tamago Rice",
+        emoji:"🥚",
+        time:10,
+        cuisine:"Japanese",
+        budget:"Budget friendly",
+        equipment:"Rice cooker",
+        description:"A comforting Japanese-inspired egg and rice bowl.",
+        ingredients:[
+            "1 bowl warm rice",
+            "1 egg",
+            "1 teaspoon soy sauce",
+            "Spring onion",
+            "Sesame seeds"
+        ],
+        steps:[
+            "Prepare a bowl of warm rice.",
+            "Cook the egg to your preference.",
+            "Place the egg over the rice.",
+            "Add soy sauce.",
+            "Top with spring onion and sesame seeds."
+        ]
+    },
+    {
+        name:"Chicken Rice Bowl",
+        emoji:"🍗",
+        time:30,
+        cuisine:"Asian",
+        budget:"Moderate budget",
+        equipment:"Stovetop",
+        description:"A filling chicken and rice bowl for lunch or dinner.",
+        ingredients:[
+            "1 chicken breast",
+            "1 bowl cooked rice",
+            "1 clove garlic",
+            "1 tablespoon soy sauce",
+            "Salt and pepper"
+        ],
+        steps:[
+            "Cut chicken into bite-sized pieces.",
+            "Season with salt and pepper.",
+            "Heat oil in a pan and cook garlic.",
+            "Add chicken and cook thoroughly.",
+            "Add soy sauce and stir.",
+            "Serve over warm rice."
+        ]
+    },
+    {
+        name:"Banana Pancakes",
+        emoji:"🥞",
+        time:20,
+        cuisine:"Western",
+        budget:"Budget friendly",
+        equipment:"Stovetop",
+        description:"Soft and fluffy pancakes with naturally sweet banana.",
+        ingredients:[
+            "1 ripe banana",
+            "1 egg",
+            "1/2 cup flour",
+            "1/4 cup milk",
+            "A little butter"
+        ],
+        steps:[
+            "Mash the banana in a bowl.",
+            "Add egg, flour and milk.",
+            "Mix until combined.",
+            "Heat a lightly buttered pan.",
+            "Pour small portions of batter.",
+            "Flip when bubbles appear and cook the other side."
+        ]
+    },
+    {
+        name:"Tomato Egg Stir Fry",
+        emoji:"🍅",
+        time:15,
+        cuisine:"Chinese",
+        budget:"Budget friendly",
+        equipment:"Stovetop",
+        description:"A classic quick dish with juicy tomatoes and fluffy eggs.",
+        ingredients:[
+            "2 tomatoes",
+            "2 eggs",
+            "1 teaspoon sugar",
+            "Salt",
+            "Cooking oil"
+        ],
+        steps:[
+            "Cut tomatoes into wedges.",
+            "Beat eggs in a bowl.",
+            "Scramble eggs in a hot pan and set aside.",
+            "Cook tomatoes until soft.",
+            "Season with salt and sugar.",
+            "Return eggs to the pan and mix."
+        ]
+    },
+    {
+        name:"Cheese Toast",
+        emoji:"🧀",
+        time:10,
+        cuisine:"Western",
+        budget:"Budget friendly",
+        equipment:"Microwave",
+        description:"A quick cheesy snack for busy days.",
+        ingredients:[
+            "2 slices bread",
+            "2 slices cheese",
+            "Butter",
+            "Black pepper"
+        ],
+        steps:[
+            "Place cheese on the bread.",
+            "Add a little butter.",
+            "Heat in a microwave or toaster until cheese melts.",
+            "Add black pepper.",
+            "Let cool slightly before eating."
+        ]
+    },
+    {
+        name:"Chicken Fried Rice",
+        emoji:"🍗",
+        time:25,
+        cuisine:"Asian",
+        budget:"Moderate budget",
+        equipment:"Stovetop",
+        description:"A hearty fried rice with chicken and vegetables.",
+        ingredients:[
+            "1 bowl cooked rice",
+            "100g chicken",
+            "1 egg",
+            "1 clove garlic",
+            "Carrot",
+            "Soy sauce"
+        ],
+        steps:[
+            "Cut chicken into small pieces.",
+            "Cook chicken thoroughly in a pan.",
+            "Add garlic and carrot.",
+            "Add egg and scramble.",
+            "Add rice and soy sauce.",
+            "Stir-fry until everything is hot."
+        ]
+    },
+    {
+        name:"Strawberry Milk",
+        emoji:"🍓",
+        time:5,
+        cuisine:"Western",
+        budget:"Budget friendly",
+        equipment:"No cooking",
+        description:"A sweet and refreshing strawberry milk drink.",
+        ingredients:[
+            "5 strawberries",
+            "1 cup milk",
+            "1 teaspoon sugar or honey",
+            "Ice cubes"
+        ],
+        steps:[
+            "Wash and cut the strawberries.",
+            "Mash strawberries with sugar or honey.",
+            "Add milk.",
+            "Stir until combined.",
+            "Add ice and enjoy!"
+        ]
+    },
+    {
+        name:"Air Fryer Potato Wedges",
+        emoji:"🍟",
+        time:30,
+        cuisine:"Western",
+        budget:"Budget friendly",
+        equipment:"Air fryer",
+        description:"Crispy potato wedges with a soft centre.",
+        ingredients:[
+            "2 potatoes",
+            "1 tablespoon oil",
+            "Salt",
+            "Paprika",
+            "Black pepper"
+        ],
+        steps:[
+            "Wash potatoes and cut into wedges.",
+            "Pat them dry.",
+            "Mix with oil and seasonings.",
+            "Preheat air fryer.",
+            "Air fry at 190°C for about 15–20 minutes.",
+            "Shake halfway through and serve."
+        ]
+    },
+    {
+        name:"Fresh Strawberry Bowl",
+        emoji:"🍓",
+        time:5,
+        cuisine:"Western",
+        budget:"Budget friendly",
+        equipment:"No cooking",
+        description:"A fresh fruit bowl for a light snack.",
+        ingredients:[
+            "Strawberries",
+            "Banana",
+            "Apple",
+            "Yogurt (optional)"
+        ],
+        steps:[
+            "Wash all the fruits.",
+            "Cut fruit into bite-sized pieces.",
+            "Place everything in a bowl.",
+            "Add yogurt if you like.",
+            "Enjoy fresh!"
+        ]
+    },
+    {
+        name:"Simple Garlic Broccoli",
+        emoji:"🥦",
+        time:15,
+        cuisine:"Asian",
+        budget:"Budget friendly",
+        equipment:"Stovetop",
+        description:"A simple vegetable side dish with garlic.",
+        ingredients:[
+            "1 cup broccoli",
+            "2 cloves garlic",
+            "1 tablespoon oil",
+            "Salt",
+            "A little water"
+        ],
+        steps:[
+            "Wash and cut broccoli.",
+            "Mince the garlic.",
+            "Heat oil in a pan.",
+            "Add garlic and broccoli.",
+            "Add a little water and cover briefly.",
+            "Season and serve."
+        ]
+    }
+];
+
+/* FRIDGE STORAGE */
 
 let fridgeItems = [];
 
@@ -913,38 +1382,31 @@ try {
 }
 
 let fridgeIsOpen = false;
+let currentMeal = null;
+let previousMealNames = [];
+let activeChecklist = [];
 
 function saveFridge() {
     localStorage.setItem("littleFridge", JSON.stringify(fridgeItems));
 }
 
-/* ================================
-   EMOJI FUNCTION
-================================ */
+/* EMOJI */
 
 function getEmoji(name) {
-
     const found = defaultIngredients.find(
         item => item.name.toLowerCase() === name.toLowerCase()
     );
-
     return found ? found.emoji : "🥬";
 }
 
-/* ================================
-   RENDER AVAILABLE INGREDIENTS
-================================ */
+/* AVAILABLE INGREDIENTS */
 
 function renderIngredients() {
-
     const grid = document.getElementById("ingredientGrid");
-
     grid.innerHTML = "";
 
     defaultIngredients.forEach(item => {
-
         const div = document.createElement("div");
-
         div.className = "ingredient";
 
         const emoji = document.createElement("span");
@@ -956,35 +1418,25 @@ function renderIngredients() {
 
         div.appendChild(emoji);
         div.appendChild(name);
-
         div.onclick = () => addIngredient(item.name);
 
         grid.appendChild(div);
-
     });
 }
 
-/* ================================
-   RENDER FOOD INSIDE THE FRIDGE
-================================ */
+/* FRIDGE DISPLAY */
 
 function renderFridge() {
-
     const count = document.getElementById("fridgeCount");
-
     const hint = document.getElementById("openHint");
-
     const door = document.getElementById("fridgeDoor");
 
     count.textContent = fridgeItems.length + " ingredients inside";
-
     door.setAttribute("aria-expanded", fridgeIsOpen);
 
-    if (fridgeIsOpen) {
-        hint.textContent = "Your little fridge is open! ♡";
-    } else {
-        hint.textContent = "Tap the fridge door to see what's inside!";
-    }
+    hint.textContent = fridgeIsOpen
+        ? "Your little fridge is open! ♡"
+        : "Tap the fridge door to see what's inside!";
 
     const shelves = [
         document.getElementById("shelf1"),
@@ -993,32 +1445,20 @@ function renderFridge() {
         document.getElementById("shelf4")
     ];
 
-    // Clear old shelf contents
-
-    shelves.forEach(shelf => {
-        shelf.innerHTML = "";
-    });
-
-    // Show empty message
+    shelves.forEach(shelf => shelf.innerHTML = "");
 
     if (fridgeItems.length === 0) {
-
         shelves[0].innerHTML =
             '<span class="interior-empty">Nothing here yet! Add some yummy ingredients ♡</span>';
-
         return;
     }
 
-    // Put ingredients on the shelves
-
     fridgeItems.forEach((item, index) => {
-
-        const shelfIndex = index % shelves.length;
+        const shelf = shelves[index % shelves.length];
 
         const food = document.createElement("div");
         food.className = "inside-item";
         food.title = "Click to remove " + item;
-        food.style.cursor = "pointer";
 
         const emoji = document.createElement("span");
         emoji.className = "food-emoji";
@@ -1030,183 +1470,266 @@ function renderFridge() {
 
         food.appendChild(emoji);
         food.appendChild(name);
+        food.onclick = () => removeIngredient(index);
 
-        // Click an ingredient inside the fridge to remove it
-
-        food.onclick = () => {
-            removeIngredient(index);
-        };
-
-        shelves[shelfIndex].appendChild(food);
-
+        shelf.appendChild(food);
     });
 }
 
-/* ================================
-   OPEN AND CLOSE FRIDGE
-================================ */
+/* OPEN/CLOSE FRIDGE */
 
 function toggleFridge() {
-
     const door = document.getElementById("fridgeDoor");
-
     fridgeIsOpen = !fridgeIsOpen;
 
-    if (fridgeIsOpen) {
+    door.classList.toggle("open", fridgeIsOpen);
 
-        door.classList.add("open");
-
-        door.querySelector(".door-small-text").textContent =
-            "Click to close ♡";
-
-    } else {
-
-        door.classList.remove("open");
-
-        door.querySelector(".door-small-text").textContent =
-            "Click to open ♡";
-
-    }
+    door.querySelector(".door-small-text").textContent =
+        fridgeIsOpen ? "Click to close ♡" : "Click to open ♡";
 
     renderFridge();
 }
 
-/* ================================
-   ADD INGREDIENT
-================================ */
+/* ADD INGREDIENT */
 
 function addIngredient(name) {
-
-    if (fridgeItems.some(
-        item => item.toLowerCase() === name.toLowerCase()
-    )) {
-
+    if (fridgeItems.some(item => item.toLowerCase() === name.toLowerCase())) {
         alert(name + " is already in your fridge!");
-
         return;
     }
 
     fridgeItems.push(name);
-
     saveFridge();
     renderFridge();
-
 }
 
-/* ================================
-   REMOVE INGREDIENT
-================================ */
+/* REMOVE INGREDIENT */
 
 function removeIngredient(index) {
-
-    const removed = fridgeItems[index];
-
     fridgeItems.splice(index, 1);
-
     saveFridge();
     renderFridge();
-
 }
 
-/* ================================
-   CLEAR FRIDGE
-================================ */
+/* CLEAR FRIDGE */
 
 function clearFridge() {
-
     if (fridgeItems.length === 0) return;
 
     if (confirm("Are you sure you want to empty your fridge?")) {
-
         fridgeItems = [];
-
         saveFridge();
         renderFridge();
-
     }
 }
 
-/* ================================
-   ADD CUSTOM INGREDIENT
-================================ */
+/* CUSTOM INGREDIENT */
 
 function addCustomIngredient() {
-
     const input = document.getElementById("customIngredient");
-
     const name = input.value.trim();
 
     if (!name) {
-
         alert("Please enter an ingredient first!");
-
         return;
     }
 
-    if (fridgeItems.some(
-        item => item.toLowerCase() === name.toLowerCase()
-    )) {
-
+    if (fridgeItems.some(item => item.toLowerCase() === name.toLowerCase())) {
         alert("This ingredient is already in your fridge!");
-
         return;
     }
 
     fridgeItems.push(name);
-
     saveFridge();
     renderFridge();
-
     input.value = "";
-
 }
 
-document.getElementById("customIngredient").addEventListener(
-    "keydown",
-    function(e) {
+document.getElementById("customIngredient").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") addCustomIngredient();
+});
 
-        if (e.key === "Enter") {
-            addCustomIngredient();
-        }
-
-    }
-);
-
-/* ================================
-   GO TO RECIPE SECTION
-================================ */
+/* NAVIGATION */
 
 function goToRecipes() {
-
-    document.getElementById("recipes").scrollIntoView({
-        behavior: "smooth"
-    });
-
+    document.getElementById("recipes").scrollIntoView({behavior:"smooth"});
 }
 
-/* ================================
-   DISPLAY RECIPE RESULTS
-================================ */
+/* MYSTERY MEAL DRAW */
+
+function drawMeal() {
+    let availableMeals = mealIdeas.filter(
+        meal => !previousMealNames.includes(meal.name)
+    );
+
+    if (availableMeals.length === 0) {
+        previousMealNames = [];
+        availableMeals = [...mealIdeas];
+    }
+
+    const randomIndex = Math.floor(Math.random() * availableMeals.length);
+    currentMeal = availableMeals[randomIndex];
+
+    previousMealNames.push(currentMeal.name);
+
+    document.getElementById("drawEmoji").textContent = currentMeal.emoji;
+    document.getElementById("drawName").textContent = currentMeal.name;
+    document.getElementById("drawDescription").textContent = currentMeal.description;
+
+    const meta = document.getElementById("drawMeta");
+    meta.innerHTML = "";
+
+    [
+        "⏱ " + currentMeal.time + " minutes",
+        "🍽 " + currentMeal.cuisine,
+        "💰 " + currentMeal.budget,
+        "🍳 " + currentMeal.equipment
+    ].forEach(text => {
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = text;
+        meta.appendChild(pill);
+    });
+
+    document.getElementById("drawResult").classList.add("show");
+}
+
+/* RECIPE DETAIL DISPLAY */
+
+function showMealDetails(meal) {
+    if (!meal) return;
+
+    currentMeal = meal;
+    activeChecklist = [];
+
+    document.getElementById("detailEmoji").textContent = meal.emoji || "🍽️";
+    document.getElementById("detailName").textContent = meal.name;
+    document.getElementById("detailDescription").textContent =
+        meal.description || "A delicious recipe idea for your kitchen.";
+
+    const meta = document.getElementById("detailMeta");
+    meta.innerHTML = "";
+
+    [
+        "⏱ " + (meal.time || "Varies") + (typeof meal.time === "number" ? " minutes" : ""),
+        "🍽 " + (meal.cuisine || "Any cuisine"),
+        "💰 " + (meal.budget || "Any budget"),
+        "🍳 " + (meal.equipment || "Any equipment")
+    ].forEach(text => {
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = text;
+        meta.appendChild(pill);
+    });
+
+    const ingredientsList = document.getElementById("detailIngredients");
+    const stepsList = document.getElementById("detailSteps");
+
+    ingredientsList.innerHTML = "";
+    stepsList.innerHTML = "";
+
+    (meal.ingredients || []).forEach((ingredient, index) => {
+        const li = document.createElement("li");
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        const span = document.createElement("span");
+
+        checkbox.type = "checkbox";
+        checkbox.onchange = updateProgress;
+
+        span.textContent = ingredient;
+
+        label.appendChild(checkbox);
+        label.appendChild(span);
+        li.appendChild(label);
+        ingredientsList.appendChild(li);
+    });
+
+    (meal.steps || []).forEach((step, index) => {
+        const li = document.createElement("li");
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        const span = document.createElement("span");
+
+        checkbox.type = "checkbox";
+        checkbox.onchange = updateProgress;
+
+        span.textContent = (index + 1) + ". " + step;
+
+        label.appendChild(checkbox);
+        label.appendChild(span);
+        li.appendChild(label);
+        stepsList.appendChild(li);
+    });
+
+    updateProgress();
+
+    document.getElementById("detailCard").classList.add("show");
+    document.getElementById("detailPlaceholder").style.display = "none";
+
+    document.getElementById("details").scrollIntoView({behavior:"smooth"});
+}
+
+function openDrawDetails() {
+    showMealDetails(currentMeal);
+}
+
+/* COOKING CHECKLIST */
+
+function updateProgress() {
+    const boxes = document.querySelectorAll(
+        "#detailIngredients input, #detailSteps input"
+    );
+
+    const checked = Array.from(boxes).filter(box => box.checked).length;
+    const total = boxes.length;
+
+    const percentage = total === 0 ? 0 : Math.round((checked / total) * 100);
+
+    document.getElementById("progressBar").style.width = percentage + "%";
+    document.getElementById("progressText").textContent =
+        percentage + "% completed (" + checked + "/" + total + ")";
+}
+
+function resetChecklist() {
+    document.querySelectorAll(
+        "#detailIngredients input, #detailSteps input"
+    ).forEach(box => box.checked = false);
+
+    updateProgress();
+}
+
+function markCookingDone() {
+    const boxes = document.querySelectorAll(
+        "#detailIngredients input, #detailSteps input"
+    );
+
+    const allChecked = Array.from(boxes).every(box => box.checked);
+
+    if (!allChecked) {
+        alert("You still have some ingredients or steps to check! ♡");
+        return;
+    }
+
+    alert("Wonderful! You finished cooking " +
+        (currentMeal ? currentMeal.name : "your meal") + "! Enjoy! ♡");
+}
+
+/* SEARCH RESULTS */
 
 function showRecipes(recipes) {
-
     const container = document.getElementById("recipeResults");
-
     container.innerHTML = "";
 
     if (!recipes || recipes.length === 0) {
-
         container.innerHTML = `
             <div class="no-results" style="grid-column:1/-1">
                 No recipes found. Try adding more ingredients! ♡
-            </div>
-        `;
-
+            </div>`;
         return;
     }
 
     recipes.slice(0, 10).forEach(recipe => {
-
         const title = recipe.title || recipe.name || "Recipe idea";
 
         const description =
@@ -1216,7 +1739,6 @@ function showRecipes(recipes) {
             "Discover this recipe online.";
 
         const url = recipe.url || recipe.link || "#";
-
         const safeUrl = /^https?:\/\//i.test(url) ? url : "#";
 
         const card = document.createElement("div");
@@ -1230,7 +1752,6 @@ function showRecipes(recipes) {
         heading.textContent = title;
 
         const paragraph = document.createElement("p");
-
         const cleanDescription = String(description).replace(/<[^>]*>/g, "");
 
         paragraph.textContent = cleanDescription.length > 280
@@ -1243,11 +1764,9 @@ function showRecipes(recipes) {
         const tag = document.createElement("span");
         tag.className = "tag";
         tag.textContent = "Recipe discovery";
-
         meta.appendChild(tag);
 
         const link = document.createElement("a");
-
         link.className = "recipe-link";
         link.href = safeUrl;
         link.target = "_blank";
@@ -1261,59 +1780,46 @@ function showRecipes(recipes) {
         card.appendChild(link);
 
         container.appendChild(card);
-
     });
 }
 
-/* ================================
-   SEARCH RECIPES - SPRING BOOT API
-================================ */
+/* SEARCH WITH SPRING BOOT API */
 
 async function searchRecipes() {
-
     const status = document.getElementById("searchStatus");
-
     const results = document.getElementById("recipeResults");
 
     if (fridgeItems.length === 0) {
-
         alert("Your fridge is empty! Please add some ingredients first ♡");
-
         return;
     }
 
     const cuisine = document.getElementById("cuisine").value;
-
     const cookTime = document.getElementById("cookTime").value;
+    const budget = document.getElementById("budget").value;
+    const equipment = document.getElementById("equipment").value;
 
     let query = fridgeItems.join(", ");
 
-    if (cuisine) {
-        query += " " + cuisine + " cuisine";
-    }
-
-    if (cookTime) {
-        query += " " + cookTime;
-    }
+    if (cuisine) query += " " + cuisine + " cuisine";
+    if (cookTime) query += " under " + cookTime;
+    if (budget) query += " " + budget;
+    if (equipment) query += " " + equipment;
 
     status.textContent = "Finding delicious ideas for you... ♡";
 
     results.innerHTML = `
         <div class="loading" style="grid-column:1/-1">
             🍓 Searching your little kitchen...
-        </div>
-    `;
+        </div>`;
 
     try {
-
         const response = await fetch(
             "/api/recipes?query=" + encodeURIComponent(query)
         );
 
         if (!response.ok) {
-
             throw new Error("Server error: " + response.status);
-
         }
 
         const data = await response.json();
@@ -1327,9 +1833,7 @@ async function searchRecipes() {
               data.data ||
               [];
 
-        if (!Array.isArray(recipes)) {
-            recipes = [];
-        }
+        if (!Array.isArray(recipes)) recipes = [];
 
         status.textContent =
             "Found " + recipes.length + " search results for: " + query;
@@ -1337,7 +1841,6 @@ async function searchRecipes() {
         showRecipes(recipes);
 
     } catch (error) {
-
         console.error("Recipe search error:", error);
 
         status.textContent =
@@ -1348,21 +1851,15 @@ async function searchRecipes() {
                 Oops! We couldn't connect to the recipe server. ♡
                 <br><br>
                 Please make sure Spring Boot is running on localhost:8080.
-            </div>
-        `;
-
+            </div>`;
     }
 }
 
-/* ================================
-   INITIALIZE PAGE
-================================ */
+/* INITIALIZE */
 
 function renderAll() {
-
     renderIngredients();
     renderFridge();
-
 }
 
 renderAll();
