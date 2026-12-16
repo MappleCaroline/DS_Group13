@@ -1,0 +1,1373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Little Recipe Club</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #e9a8b8;
+    --pink-dark: #d9829b;
+    --pink-light: #fff0f3;
+    --cream: #fffaf3;
+    --brown: #59463f;
+    --muted: #9d8880;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+}
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f2e5df;
+    background: rgba(255,250,243,.95);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: var(--pink-dark);
+}
+
+.logo span {
+    color: var(--brown);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--brown);
+    margin-left: 25px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--pink-dark);
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 45px;
+}
+
+.eyebrow {
+    color: var(--pink-dark);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 56px);
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: var(--pink-dark);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.container {
+    width: 88%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.fridge-section {
+    padding: 25px 0 55px;
+}
+
+.fridge-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #f1e6e1;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(100,65,50,.04);
+}
+
+.ingredient-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.ingredient {
+    background: #fff7f6;
+    border: 1px solid #f4e5e3;
+    border-radius: 15px;
+    padding: 13px 5px;
+    cursor: pointer;
+    text-align: center;
+    transition: .25s;
+    color: var(--brown);
+}
+
+.ingredient:hover {
+    transform: translateY(-5px) rotate(-2deg);
+    background: #ffe8ee;
+    border-color: var(--pink);
+    box-shadow: 0 5px 14px #e9a8b833;
+}
+
+.ingredient .emoji {
+    display: block;
+    font-family: "Apple Color Emoji",
+                 "Segoe UI Emoji",
+                 "Noto Color Emoji",
+                 sans-serif;
+    font-size: 32px;
+    line-height: 1.4;
+    margin-bottom: 7px;
+    transition: .3s;
+}
+
+.ingredient:hover .emoji {
+    transform: scale(1.3) rotate(8deg);
+}
+
+.ingredient span:last-child {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.add-custom {
+    display: flex;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+input, select {
+    border: 1px solid #eadbd5;
+    background: #fffaf8;
+    border-radius: 11px;
+    padding: 12px;
+    color: var(--brown);
+    font-family: inherit;
+    outline: none;
+    min-width: 0;
+}
+
+input:focus, select:focus {
+    border-color: var(--pink);
+}
+
+.add-custom input {
+    flex: 1;
+    width: 100%;
+}
+
+button {
+    border: none;
+    border-radius: 11px;
+    background: var(--pink);
+    color: white;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    transition: .2s;
+}
+
+button:hover {
+    background: var(--pink-dark);
+    transform: translateY(-2px);
+}
+
+/* ================================
+   INTERACTIVE LITTLE FRIDGE
+================================ */
+
+.fridge-box {
+    background: #fff4f1;
+    border-radius: 18px;
+    padding: 25px 18px;
+    min-height: 480px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.fridge-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-top: 8px;
+}
+
+.fridge-count {
+    color: var(--pink-dark);
+    font-size: 12px;
+    margin: 6px 0 15px;
+}
+
+.fridge-instruction {
+    font-size: 11px;
+    color: #ad938c;
+    margin-bottom: 15px;
+}
+
+/* Fridge scene */
+
+.fridge-scene {
+    width: 290px;
+    max-width: 100%;
+    height: 325px;
+    margin: 12px auto 15px;
+    position: relative;
+    perspective: 1000px;
+}
+
+.fridge-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #fffdfd, #f9eeee);
+    border: 5px solid #e7c8c5;
+    border-radius: 23px;
+    box-shadow:
+        7px 9px 0 #efd9d5,
+        0 15px 25px rgba(120,75,70,.10);
+    overflow: hidden;
+}
+
+/* Inside of fridge */
+
+.fridge-interior {
+    position: absolute;
+    inset: 0;
+    padding: 17px 13px;
+    background: linear-gradient(135deg, #fffafa, #ffe9ec);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.interior-light {
+    width: 45px;
+    height: 7px;
+    background: #f3d7c9;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    box-shadow: 0 0 12px #f8d8c9;
+}
+
+.interior-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: #b27e83;
+    margin-bottom: 10px;
+}
+
+/* Shelves */
+
+
+.fridge-shelf {
+    width: 100%;
+    min-height: 55px;
+    flex: 1 1 0;
+    border-bottom: 7px solid #e8c9c5;
+    background: rgba(255,255,255,.65);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 5px;
+    position: relative;
+    overflow: visible;
+}
+
+.inside-item {
+    flex: 0 0 43px;
+    min-width: 43px;
+    min-height: 42px;
+    border: 1px solid #f1d8d9;
+    background: #fff;
+    color: #59463f;
+    border-radius: 9px;
+    padding: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    box-shadow: 0 2px 4px rgba(100,60,60,.06);
+    animation: popIn .3s ease;
+}
+
+
+.fridge-shelf:last-child {
+    border-bottom: none;
+}
+
+.shelf-decoration {
+    font-size: 17px;
+    opacity: .5;
+}
+
+/* Ingredients inside the fridge */
+
+.inside-item {
+    border: 1px solid #f1d8d9;
+    background: #fff;
+    color: var(--brown);
+    border-radius: 10px;
+    min-width: 48px;
+    min-height: 39px;
+    padding: 4px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    box-shadow: 0 2px 4px rgba(100,60,60,.06);
+    cursor: default;
+    animation: popIn .3s ease;
+}
+
+.inside-item .food-emoji {
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+.inside-item .food-name {
+    font-size: 8px;
+    font-weight: 700;
+    max-width: 55px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(.6) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.interior-empty {
+    font-size: 10px;
+    color: #bd9b9b;
+    line-height: 1.5;
+    padding: 8px;
+}
+
+/* Door */
+
+.fridge-door {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    border: 5px solid #e5c3c1;
+    border-radius: 19px;
+    background: linear-gradient(
+        135deg,
+        #fffefe 0%,
+        #fff7f6 55%,
+        #f8e9e8 100%
+    );
+    box-shadow:
+        inset -5px 0 8px rgba(190,140,140,.08),
+        5px 5px 0 #f0d8d5;
+    transform-origin: left center;
+    transform: rotateY(0deg);
+    transition: transform .85s cubic-bezier(.2,.75,.25,1);
+    cursor: pointer;
+    backface-visibility: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.fridge-door:hover {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #fff0f2
+    );
+}
+
+.fridge-door.open {
+    transform: rotateY(-112deg);
+}
+
+.door-decoration {
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    top: 45%;
+    height: 4px;
+    background: #e9cfcb;
+    border-radius: 5px;
+}
+
+.door-handle {
+    position: absolute;
+    right: 13px;
+    top: 25px;
+    width: 6px;
+    height: 30px;
+    border-radius: 10px;
+    background: #e8c5c3;
+    box-shadow: 0 65px 0 #e8c5c3;
+}
+
+.door-flower {
+    font-size: 33px;
+    margin-bottom: 8px;
+}
+
+.door-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: #a97e7d;
+}
+
+.door-small-text {
+    font-size: 10px;
+    color: #c39a99;
+    margin-top: 7px;
+}
+
+.open-hint {
+    font-size: 11px;
+    color: #bd8c94;
+    margin: 5px auto 13px;
+    min-height: 16px;
+}
+
+/* Fridge actions */
+
+.fridge-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.clear-btn {
+    background: #e8d9d4;
+    color: #725d55;
+}
+
+.clear-btn:hover {
+    background: #d9c4bc;
+}
+
+.search-section {
+    padding: 45px 0 75px;
+    background: #fff4f1;
+}
+
+.search-panel {
+    background: white;
+    border-radius: 22px;
+    padding: 28px;
+    border: 1px solid #f1e6e1;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.filters select {
+    width: 100%;
+}
+
+.search-button {
+    padding: 12px 25px;
+    white-space: nowrap;
+}
+
+.search-status {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 17px;
+}
+
+.results-heading {
+    margin: 35px 0 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.recipe-card {
+    background: white;
+    border: 1px solid #f0e3df;
+    border-radius: 17px;
+    padding: 20px;
+    transition: .2s;
+}
+
+.recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #8c615015;
+}
+
+.recipe-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: #fff0f3;
+    display: grid;
+    place-items: center;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-size: 23px;
+    margin-bottom: 13px;
+}
+
+.recipe-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.recipe-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 13px;
+}
+
+.recipe-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.tag {
+    background: #fff2f2;
+    color: #b87588;
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 10px;
+}
+
+.recipe-link {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--pink);
+    color: white;
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.recipe-link:hover {
+    background: var(--pink-dark);
+}
+
+.loading, .no-results {
+    text-align: center;
+    padding: 35px 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer {
+    padding: 28px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+@media(max-width: 750px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 11px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .fridge-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 400px) {
+    .ingredient-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .fridge-scene {
+        width: 255px;
+        height: 310px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">The Little <span>Recipe Club ♡</span></div>
+    <nav>
+        <a href="#fridge">My Fridge</a>
+        <a href="#recipes">Recipes</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">A little kitchen, a lot of love</div>
+    <h1>What's in your <span>fridge?</span></h1>
+    <p>Pick your ingredients, fill your little fridge,<br>
+    and let us find something delicious for you!</p>
+</section>
+
+<section class="fridge-section container" id="fridge">
+    <h2 class="section-title">Your Little Kitchen 🥣</h2>
+    <p class="section-subtitle">Choose ingredients to add them to your fridge.</p>
+
+    <div class="fridge-layout">
+
+        <!-- AVAILABLE INGREDIENTS -->
+
+        <div class="panel">
+            <h3 style="margin-bottom:18px;font-family:'Playfair Display',serif;">
+                ♡ Available Ingredients
+            </h3>
+
+            <div class="ingredient-grid" id="ingredientGrid"></div>
+
+            <div class="add-custom">
+                <input id="customIngredient" placeholder="Add your own ingredient...">
+                <button onclick="addCustomIngredient()">+ Add</button>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE FRIDGE -->
+
+        <div class="panel">
+            <div class="fridge-box">
+
+                <div class="fridge-heading">My Little Fridge</div>
+
+                <div class="fridge-count" id="fridgeCount">
+                    0 ingredients inside
+                </div>
+
+                <div class="fridge-instruction">
+                    Your ingredients are waiting inside ♡
+                </div>
+
+                <div class="fridge-scene">
+
+                    <div class="fridge-body">
+
+                        <div class="fridge-interior">
+
+                            <div class="interior-light"></div>
+
+                            <div class="interior-label">
+                                Fresh & Lovely ♡
+                            </div>
+
+                            <div class="fridge-shelf" id="shelf1">
+                                <span class="shelf-decoration">🥬</span>
+                            </div>
+
+                            <div class="fridge-shelf" id="shelf2">
+                                <span class="shelf-decoration">🍓</span>
+                            </div>
+
+                            <div class="fridge-shelf" id="shelf3">
+                                <span class="shelf-decoration">🥛</span>
+                            </div>
+
+                            <div class="fridge-shelf" id="shelf4">
+                                <span class="shelf-decoration">🧀</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Click this door to open or close -->
+
+                    <button
+                        type="button"
+                        class="fridge-door"
+                        id="fridgeDoor"
+                        onclick="toggleFridge()"
+                        aria-label="Open or close the fridge"
+                        aria-expanded="false"
+                    >
+                        <div class="door-flower">🌷</div>
+
+                        <div class="door-text">
+                            Little Fridge
+                        </div>
+
+                        <div class="door-small-text">
+                            Click to open ♡
+                        </div>
+
+                        <div class="door-decoration"></div>
+
+                        <div class="door-handle"></div>
+                    </button>
+
+                </div>
+
+                <div class="open-hint" id="openHint">
+                    Tap the fridge door to see what's inside!
+                </div>
+
+                <div class="fridge-actions">
+                    <button class="clear-btn" onclick="clearFridge()">
+                        Clear all
+                    </button>
+
+                    <button onclick="goToRecipes()">
+                        Find recipes ♡
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="search-section" id="recipes">
+<div class="container">
+
+    <h2 class="section-title">Let's Find a Recipe! 🍓</h2>
+    <p class="section-subtitle">
+        Discover something yummy with the ingredients you already have.
+    </p>
+
+    <div class="search-panel">
+
+        <h3 style="font-family:'Playfair Display',serif;">
+            Customize your meal
+        </h3>
+
+        <div class="filters">
+
+            <select id="cuisine">
+                <option value="">Any cuisine</option>
+                <option value="Italian">Italian</option>
+                <option value="Chinese">Chinese</option>
+                <option value="Japanese">Japanese</option>
+                <option value="Korean">Korean</option>
+                <option value="Indonesian">Indonesian</option>
+                <option value="Western">Western</option>
+                <option value="Thai">Thai</option>
+            </select>
+
+            <select id="cookTime">
+                <option value="">Any cooking time</option>
+                <option value="15 minutes">Under 15 minutes</option>
+                <option value="30 minutes">Under 30 minutes</option>
+                <option value="45 minutes">Under 45 minutes</option>
+            </select>
+
+            <button class="search-button" onclick="searchRecipes()">
+                Find Recipes ♡
+            </button>
+
+        </div>
+
+        <div class="search-status" id="searchStatus">
+            Your fridge ingredients will be used to find recipes.
+        </div>
+
+    </div>
+
+    <h3 class="results-heading">Your Recipe Discoveries ✨</h3>
+
+    <div class="recipe-grid" id="recipeResults">
+        <div class="no-results" style="grid-column:1/-1">
+            Your next favorite meal is waiting here! ♡
+        </div>
+    </div>
+
+</div>
+</section>
+
+<footer>
+    Made with ♡ at The Little Recipe Club
+</footer>
+
+<script>
+
+/* ================================
+   INGREDIENT DATA
+================================ */
+
+const defaultIngredients = [
+    {name:"Egg", emoji:"🥚"},
+    {name:"Milk", emoji:"🥛"},
+    {name:"Cheese", emoji:"🧀"},
+    {name:"Chicken", emoji:"🍗"},
+    {name:"Rice", emoji:"🍚"},
+    {name:"Tomato", emoji:"🍅"},
+    {name:"Potato", emoji:"🥔"},
+    {name:"Onion", emoji:"🧅"},
+    {name:"Garlic", emoji:"🧄"},
+    {name:"Carrot", emoji:"🥕"},
+    {name:"Broccoli", emoji:"🥦"},
+    {name:"Mushroom", emoji:"🍄"},
+    {name:"Beef", emoji:"🥩"},
+    {name:"Fish", emoji:"🐟"},
+    {name:"Bread", emoji:"🍞"},
+    {name:"Pasta", emoji:"🍝"},
+    {name:"Butter", emoji:"🧈"},
+    {name:"Strawberry", emoji:"🍓"},
+    {name:"Apple", emoji:"🍎"},
+    {name:"Banana", emoji:"🍌"}
+];
+
+/* ================================
+   FRIDGE STORAGE
+================================ */
+
+let fridgeItems = [];
+
+try {
+    const savedItems = JSON.parse(localStorage.getItem("littleFridge"));
+    fridgeItems = Array.isArray(savedItems) ? savedItems : [];
+} catch (error) {
+    fridgeItems = [];
+}
+
+let fridgeIsOpen = false;
+
+function saveFridge() {
+    localStorage.setItem("littleFridge", JSON.stringify(fridgeItems));
+}
+
+/* ================================
+   EMOJI FUNCTION
+================================ */
+
+function getEmoji(name) {
+
+    const found = defaultIngredients.find(
+        item => item.name.toLowerCase() === name.toLowerCase()
+    );
+
+    return found ? found.emoji : "🥬";
+}
+
+/* ================================
+   RENDER AVAILABLE INGREDIENTS
+================================ */
+
+function renderIngredients() {
+
+    const grid = document.getElementById("ingredientGrid");
+
+    grid.innerHTML = "";
+
+    defaultIngredients.forEach(item => {
+
+        const div = document.createElement("div");
+
+        div.className = "ingredient";
+
+        const emoji = document.createElement("span");
+        emoji.className = "emoji";
+        emoji.textContent = item.emoji;
+
+        const name = document.createElement("span");
+        name.textContent = item.name;
+
+        div.appendChild(emoji);
+        div.appendChild(name);
+
+        div.onclick = () => addIngredient(item.name);
+
+        grid.appendChild(div);
+
+    });
+}
+
+/* ================================
+   RENDER FOOD INSIDE THE FRIDGE
+================================ */
+
+function renderFridge() {
+
+    const count = document.getElementById("fridgeCount");
+
+    const hint = document.getElementById("openHint");
+
+    const door = document.getElementById("fridgeDoor");
+
+    count.textContent = fridgeItems.length + " ingredients inside";
+
+    door.setAttribute("aria-expanded", fridgeIsOpen);
+
+    if (fridgeIsOpen) {
+        hint.textContent = "Your little fridge is open! ♡";
+    } else {
+        hint.textContent = "Tap the fridge door to see what's inside!";
+    }
+
+    const shelves = [
+        document.getElementById("shelf1"),
+        document.getElementById("shelf2"),
+        document.getElementById("shelf3"),
+        document.getElementById("shelf4")
+    ];
+
+    // Clear old shelf contents
+
+    shelves.forEach(shelf => {
+        shelf.innerHTML = "";
+    });
+
+    // Show empty message
+
+    if (fridgeItems.length === 0) {
+
+        shelves[0].innerHTML =
+            '<span class="interior-empty">Nothing here yet! Add some yummy ingredients ♡</span>';
+
+        return;
+    }
+
+    // Put ingredients on the shelves
+
+    fridgeItems.forEach((item, index) => {
+
+        const shelfIndex = index % shelves.length;
+
+        const food = document.createElement("div");
+        food.className = "inside-item";
+        food.title = "Click to remove " + item;
+        food.style.cursor = "pointer";
+
+        const emoji = document.createElement("span");
+        emoji.className = "food-emoji";
+        emoji.textContent = getEmoji(item);
+
+        const name = document.createElement("span");
+        name.className = "food-name";
+        name.textContent = item;
+
+        food.appendChild(emoji);
+        food.appendChild(name);
+
+        // Click an ingredient inside the fridge to remove it
+
+        food.onclick = () => {
+            removeIngredient(index);
+        };
+
+        shelves[shelfIndex].appendChild(food);
+
+    });
+}
+
+/* ================================
+   OPEN AND CLOSE FRIDGE
+================================ */
+
+function toggleFridge() {
+
+    const door = document.getElementById("fridgeDoor");
+
+    fridgeIsOpen = !fridgeIsOpen;
+
+    if (fridgeIsOpen) {
+
+        door.classList.add("open");
+
+        door.querySelector(".door-small-text").textContent =
+            "Click to close ♡";
+
+    } else {
+
+        door.classList.remove("open");
+
+        door.querySelector(".door-small-text").textContent =
+            "Click to open ♡";
+
+    }
+
+    renderFridge();
+}
+
+/* ================================
+   ADD INGREDIENT
+================================ */
+
+function addIngredient(name) {
+
+    if (fridgeItems.some(
+        item => item.toLowerCase() === name.toLowerCase()
+    )) {
+
+        alert(name + " is already in your fridge!");
+
+        return;
+    }
+
+    fridgeItems.push(name);
+
+    saveFridge();
+    renderFridge();
+
+}
+
+/* ================================
+   REMOVE INGREDIENT
+================================ */
+
+function removeIngredient(index) {
+
+    const removed = fridgeItems[index];
+
+    fridgeItems.splice(index, 1);
+
+    saveFridge();
+    renderFridge();
+
+}
+
+/* ================================
+   CLEAR FRIDGE
+================================ */
+
+function clearFridge() {
+
+    if (fridgeItems.length === 0) return;
+
+    if (confirm("Are you sure you want to empty your fridge?")) {
+
+        fridgeItems = [];
+
+        saveFridge();
+        renderFridge();
+
+    }
+}
+
+/* ================================
+   ADD CUSTOM INGREDIENT
+================================ */
+
+function addCustomIngredient() {
+
+    const input = document.getElementById("customIngredient");
+
+    const name = input.value.trim();
+
+    if (!name) {
+
+        alert("Please enter an ingredient first!");
+
+        return;
+    }
+
+    if (fridgeItems.some(
+        item => item.toLowerCase() === name.toLowerCase()
+    )) {
+
+        alert("This ingredient is already in your fridge!");
+
+        return;
+    }
+
+    fridgeItems.push(name);
+
+    saveFridge();
+    renderFridge();
+
+    input.value = "";
+
+}
+
+document.getElementById("customIngredient").addEventListener(
+    "keydown",
+    function(e) {
+
+        if (e.key === "Enter") {
+            addCustomIngredient();
+        }
+
+    }
+);
+
+/* ================================
+   GO TO RECIPE SECTION
+================================ */
+
+function goToRecipes() {
+
+    document.getElementById("recipes").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+/* ================================
+   DISPLAY RECIPE RESULTS
+================================ */
+
+function showRecipes(recipes) {
+
+    const container = document.getElementById("recipeResults");
+
+    container.innerHTML = "";
+
+    if (!recipes || recipes.length === 0) {
+
+        container.innerHTML = `
+            <div class="no-results" style="grid-column:1/-1">
+                No recipes found. Try adding more ingredients! ♡
+            </div>
+        `;
+
+        return;
+    }
+
+    recipes.slice(0, 10).forEach(recipe => {
+
+        const title = recipe.title || recipe.name || "Recipe idea";
+
+        const description =
+            recipe.description ||
+            recipe.summary ||
+            recipe.content ||
+            "Discover this recipe online.";
+
+        const url = recipe.url || recipe.link || "#";
+
+        const safeUrl = /^https?:\/\//i.test(url) ? url : "#";
+
+        const card = document.createElement("div");
+        card.className = "recipe-card";
+
+        const icon = document.createElement("div");
+        icon.className = "recipe-icon";
+        icon.textContent = "🍽️";
+
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+
+        const paragraph = document.createElement("p");
+
+        const cleanDescription = String(description).replace(/<[^>]*>/g, "");
+
+        paragraph.textContent = cleanDescription.length > 280
+            ? cleanDescription.slice(0, 280) + "..."
+            : cleanDescription;
+
+        const meta = document.createElement("div");
+        meta.className = "recipe-meta";
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = "Recipe discovery";
+
+        meta.appendChild(tag);
+
+        const link = document.createElement("a");
+
+        link.className = "recipe-link";
+        link.href = safeUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View Website ↗";
+
+        card.appendChild(icon);
+        card.appendChild(heading);
+        card.appendChild(paragraph);
+        card.appendChild(meta);
+        card.appendChild(link);
+
+        container.appendChild(card);
+
+    });
+}
+
+/* ================================
+   SEARCH RECIPES - SPRING BOOT API
+================================ */
+
+async function searchRecipes() {
+
+    const status = document.getElementById("searchStatus");
+
+    const results = document.getElementById("recipeResults");
+
+    if (fridgeItems.length === 0) {
+
+        alert("Your fridge is empty! Please add some ingredients first ♡");
+
+        return;
+    }
+
+    const cuisine = document.getElementById("cuisine").value;
+
+    const cookTime = document.getElementById("cookTime").value;
+
+    let query = fridgeItems.join(", ");
+
+    if (cuisine) {
+        query += " " + cuisine + " cuisine";
+    }
+
+    if (cookTime) {
+        query += " " + cookTime;
+    }
+
+    status.textContent = "Finding delicious ideas for you... ♡";
+
+    results.innerHTML = `
+        <div class="loading" style="grid-column:1/-1">
+            🍓 Searching your little kitchen...
+        </div>
+    `;
+
+    try {
+
+        const response = await fetch(
+            "/api/recipes?query=" + encodeURIComponent(query)
+        );
+
+        if (!response.ok) {
+
+            throw new Error("Server error: " + response.status);
+
+        }
+
+        const data = await response.json();
+
+        let recipes = Array.isArray(data)
+            ? data
+            : data.rankedPages ||
+              data.originalPages ||
+              data.recipes ||
+              data.results ||
+              data.data ||
+              [];
+
+        if (!Array.isArray(recipes)) {
+            recipes = [];
+        }
+
+        status.textContent =
+            "Found " + recipes.length + " search results for: " + query;
+
+        showRecipes(recipes);
+
+    } catch (error) {
+
+        console.error("Recipe search error:", error);
+
+        status.textContent =
+            "Something went wrong. Please check your Spring Boot server.";
+
+        results.innerHTML = `
+            <div class="no-results" style="grid-column:1/-1">
+                Oops! We couldn't connect to the recipe server. ♡
+                <br><br>
+                Please make sure Spring Boot is running on localhost:8080.
+            </div>
+        `;
+
+    }
+}
+
+/* ================================
+   INITIALIZE PAGE
+================================ */
+
+function renderAll() {
+
+    renderIngredients();
+    renderFridge();
+
+}
+
+renderAll();
+
+</script>
+
+</body>
+</html>
