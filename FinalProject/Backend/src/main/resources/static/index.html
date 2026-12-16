@@ -20,12 +20,7 @@
     --green: #9bb99b;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 
 body {
@@ -39,6 +34,8 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
     border-bottom: 1px solid #f2e5df;
     background: rgba(255,250,243,.95);
 }
@@ -51,15 +48,33 @@ header {
 
 .logo span { color: var(--brown); }
 
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
 nav a {
     text-decoration: none;
     color: var(--brown);
-    margin-left: 25px;
+    margin-left: 15px;
     font-size: 13px;
     font-weight: 600;
 }
 
 nav a:hover { color: var(--pink-dark); }
+
+.language-select {
+    padding: 9px 12px;
+    border: 1px solid #eadbd5;
+    border-radius: 12px;
+    background: white;
+    color: var(--brown);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
 
 .hero {
     text-align: center;
@@ -150,11 +165,9 @@ input:focus, select:focus { border-color: var(--pink); }
     box-shadow: 0 8px 25px rgba(100,65,50,.04);
 }
 
-/* HERO FEATURE */
+/* MYSTERY MEAL */
 
-.mystery-section {
-    padding: 10px 0 55px;
-}
+.mystery-section { padding: 10px 0 55px; }
 
 .mystery-box {
     background: linear-gradient(135deg, #fff0f3, #fff8ed);
@@ -206,11 +219,7 @@ input:focus, select:focus { border-color: var(--pink); }
 }
 
 .draw-result.show { display: block; }
-
-.draw-food {
-    font-size: 54px;
-    margin-bottom: 10px;
-}
+.draw-food { font-size: 54px; margin-bottom: 10px; }
 
 .draw-result h3 {
     font-family: 'Playfair Display', serif;
@@ -785,17 +794,26 @@ footer {
 
 <header>
     <div class="logo">The Little <span>Recipe Club ♡</span></div>
-    <nav>
-        <a href="#mystery">Surprise Me</a>
-        <a href="#fridge">My Fridge</a>
-        <a href="#recipes">Recipes</a>
-    </nav>
+
+    <div class="header-right">
+        <nav>
+            <a href="#mystery" data-i18n="navMystery">Surprise Me</a>
+            <a href="#fridge" data-i18n="navFridge">My Fridge</a>
+            <a href="#recipes" data-i18n="navRecipes">Recipes</a>
+        </nav>
+
+        <select class="language-select" id="languageSelect" onchange="changeLanguage(this.value)" aria-label="Choose language">
+            <option value="en">🇬🇧 English</option>
+            <option value="id">🇮🇩 Bahasa Indonesia</option>
+            <option value="zh">🇹🇼 繁體中文</option>
+        </select>
+    </div>
 </header>
 
 <section class="hero">
-    <div class="eyebrow">A little kitchen, a lot of love</div>
-    <h1>What's in your <span>fridge?</span></h1>
-    <p>Pick your ingredients, fill your little fridge,<br>
+    <div class="eyebrow" data-i18n="eyebrow">A little kitchen, a lot of love</div>
+    <h1><span data-i18n="heroTitle1">What's in your</span> <span data-i18n="heroTitle2">fridge?</span></h1>
+    <p data-i18n="heroDescription">Pick your ingredients, fill your little fridge,<br>
     and let us find something delicious for you!</p>
 </section>
 
@@ -803,12 +821,12 @@ footer {
 
 <section class="mystery-section container" id="mystery">
     <div class="mystery-box">
-        <div class="mystery-label">♡ Feeling indecisive? ♡</div>
-        <h2>Let the kitchen decide!</h2>
-        <p>Not sure what to cook today? Let us surprise you<br>
+        <div class="mystery-label" data-i18n="mysteryLabel">♡ Feeling indecisive? ♡</div>
+        <h2 data-i18n="mysteryTitle">Let the kitchen decide!</h2>
+        <p data-i18n="mysteryDescription">Not sure what to cook today? Let us surprise you<br>
         with a yummy meal idea.</p>
 
-        <button class="draw-button" onclick="drawMeal()">
+        <button class="draw-button" onclick="drawMeal()" data-i18n="drawButton">
             🎲 Draw a Meal
         </button>
 
@@ -816,12 +834,11 @@ footer {
             <div class="draw-food" id="drawEmoji">🥔</div>
             <h3 id="drawName">Mashed Potatoes</h3>
             <p id="drawDescription"></p>
-
             <div class="draw-meta" id="drawMeta"></div>
 
             <div class="draw-actions">
-                <button onclick="openDrawDetails()">View Recipe ♡</button>
-                <button class="secondary-button" onclick="drawMeal()">🔄 Draw Again</button>
+                <button onclick="openDrawDetails()" data-i18n="viewRecipe">View Recipe ♡</button>
+                <button class="secondary-button" onclick="drawMeal()" data-i18n="drawAgain">🔄 Draw Again</button>
             </div>
         </div>
     </div>
@@ -830,31 +847,29 @@ footer {
 <!-- FRIDGE -->
 
 <section class="fridge-section container" id="fridge">
-    <h2 class="section-title">Your Little Kitchen 🥣</h2>
-    <p class="section-subtitle">Choose ingredients to add them to your fridge.</p>
+    <h2 class="section-title" data-i18n="kitchenTitle">Your Little Kitchen 🥣</h2>
+    <p class="section-subtitle" data-i18n="kitchenSubtitle">Choose ingredients to add them to your fridge.</p>
 
     <div class="fridge-layout">
-
         <div class="panel">
-            <h3 style="margin-bottom:18px;font-family:'Playfair Display',serif;">
+            <h3 style="margin-bottom:18px;font-family:'Playfair Display',serif;" data-i18n="availableIngredients">
                 ♡ Available Ingredients
             </h3>
 
             <div class="ingredient-grid" id="ingredientGrid"></div>
 
             <div class="add-custom">
-                <input id="customIngredient" placeholder="Add your own ingredient...">
-                <button onclick="addCustomIngredient()">+ Add</button>
+                <input id="customIngredient" data-i18n-placeholder="customPlaceholder" placeholder="Add your own ingredient...">
+                <button onclick="addCustomIngredient()" data-i18n="addButton">+ Add</button>
             </div>
         </div>
 
         <div class="panel">
             <div class="fridge-box">
-                <div class="fridge-heading">My Little Fridge</div>
-
+                <div class="fridge-heading" data-i18n="fridgeTitle">My Little Fridge</div>
                 <div class="fridge-count" id="fridgeCount">0 ingredients inside</div>
 
-                <div class="fridge-instruction">
+                <div class="fridge-instruction" data-i18n="fridgeInstruction">
                     Your ingredients are waiting inside ♡
                 </div>
 
@@ -862,8 +877,7 @@ footer {
                     <div class="fridge-body">
                         <div class="fridge-interior">
                             <div class="interior-light"></div>
-                            <div class="interior-label">Fresh & Lovely ♡</div>
-
+                            <div class="interior-label" data-i18n="interiorLabel">Fresh & Lovely ♡</div>
                             <div class="fridge-shelf" id="shelf1"></div>
                             <div class="fridge-shelf" id="shelf2"></div>
                             <div class="fridge-shelf" id="shelf3"></div>
@@ -875,20 +889,20 @@ footer {
                         onclick="toggleFridge()" aria-label="Open or close the fridge"
                         aria-expanded="false">
                         <div class="door-flower">🌷</div>
-                        <div class="door-text">Little Fridge</div>
-                        <div class="door-small-text">Click to open ♡</div>
+                        <div class="door-text" data-i18n="doorTitle">Little Fridge</div>
+                        <div class="door-small-text" data-i18n="doorOpen">Click to open ♡</div>
                         <div class="door-decoration"></div>
                         <div class="door-handle"></div>
                     </button>
                 </div>
 
-                <div class="open-hint" id="openHint">
+                <div class="open-hint" id="openHint" data-i18n="openHint">
                     Tap the fridge door to see what's inside!
                 </div>
 
                 <div class="fridge-actions">
-                    <button class="clear-btn" onclick="clearFridge()">Clear all</button>
-                    <button onclick="goToRecipes()">Find recipes ♡</button>
+                    <button class="clear-btn" onclick="clearFridge()" data-i18n="clearAll">Clear all</button>
+                    <button onclick="goToRecipes()" data-i18n="findRecipes">Find recipes ♡</button>
                 </div>
             </div>
         </div>
@@ -898,8 +912,8 @@ footer {
 <!-- RECIPE DETAILS -->
 
 <section class="details-section container" id="details">
-    <h2 class="section-title">Your Cooking Corner 🍳</h2>
-    <p class="section-subtitle">Choose a recipe to see its ingredients and cooking steps.</p>
+    <h2 class="section-title" data-i18n="cookingCorner">Your Cooking Corner 🍳</h2>
+    <p class="section-subtitle" data-i18n="cookingSubtitle">Choose a recipe to see its ingredients and cooking steps.</p>
 
     <div class="detail-card" id="detailCard">
         <div class="detail-top">
@@ -913,12 +927,11 @@ footer {
 
         <div class="detail-columns">
             <div>
-                <h4>🛒 Ingredients</h4>
+                <h4 data-i18n="ingredientsHeading">🛒 Ingredients</h4>
                 <ul class="detail-list" id="detailIngredients"></ul>
             </div>
-
             <div>
-                <h4>👩🏻‍🍳 Cooking Steps</h4>
+                <h4 data-i18n="stepsHeading">👩🏻‍🍳 Cooking Steps</h4>
                 <ul class="detail-list" id="detailSteps"></ul>
             </div>
         </div>
@@ -929,12 +942,12 @@ footer {
         <div class="progress-text" id="progressText">0% completed</div>
 
         <div class="draw-actions">
-            <button class="secondary-button" onclick="resetChecklist()">Reset checklist</button>
-            <button onclick="markCookingDone()">Finish cooking ♡</button>
+            <button class="secondary-button" onclick="resetChecklist()" data-i18n="resetChecklist">Reset checklist</button>
+            <button onclick="markCookingDone()" data-i18n="finishCooking">Finish cooking ♡</button>
         </div>
     </div>
 
-    <div class="no-results" id="detailPlaceholder">
+    <div class="no-results" id="detailPlaceholder" data-i18n="detailPlaceholder">
         Pick a meal from Mystery Meal or click a recipe to start cooking! ♡
     </div>
 </section>
@@ -943,17 +956,16 @@ footer {
 
 <section class="search-section" id="recipes">
 <div class="container">
-
-    <h2 class="section-title">Let's Find a Recipe! 🍓</h2>
-    <p class="section-subtitle">
+    <h2 class="section-title" data-i18n="searchTitle">Let's Find a Recipe! 🍓</h2>
+    <p class="section-subtitle" data-i18n="searchSubtitle">
         Discover something yummy with the ingredients you already have.
     </p>
 
     <div class="search-panel">
-        <h3 style="font-family:'Playfair Display',serif;">Customize your meal</h3>
+        <h3 style="font-family:'Playfair Display',serif;" data-i18n="customizeMeal">Customize your meal</h3>
 
         <div class="filters">
-            <select id="cuisine">
+            <select id="cuisine" data-i18n-select="cuisine">
                 <option value="">Any cuisine</option>
                 <option value="Italian">Italian</option>
                 <option value="Chinese">Chinese</option>
@@ -964,20 +976,20 @@ footer {
                 <option value="Thai">Thai</option>
             </select>
 
-            <select id="cookTime">
+            <select id="cookTime" data-i18n-select="cookTime">
                 <option value="">Any cooking time</option>
                 <option value="15 minutes">Under 15 minutes</option>
                 <option value="30 minutes">Under 30 minutes</option>
                 <option value="45 minutes">Under 45 minutes</option>
             </select>
 
-            <select id="budget">
+            <select id="budget" data-i18n-select="budget">
                 <option value="">Any budget</option>
                 <option value="budget friendly">Budget friendly</option>
                 <option value="moderate budget">Moderate budget</option>
             </select>
 
-            <select id="equipment">
+            <select id="equipment" data-i18n-select="equipment">
                 <option value="">Any cooking equipment</option>
                 <option value="stovetop">Stovetop</option>
                 <option value="microwave">Microwave</option>
@@ -986,29 +998,266 @@ footer {
                 <option value="no cooking">No cooking required</option>
             </select>
 
-            <button class="search-button" onclick="searchRecipes()">
+            <button class="search-button" onclick="searchRecipes()" data-i18n="findRecipesButton">
                 Find Recipes ♡
             </button>
         </div>
 
-        <div class="search-status" id="searchStatus">
+        <div class="search-status" id="searchStatus" data-i18n="searchStatus">
             Your fridge ingredients will be used to find recipes.
         </div>
     </div>
 
-    <h3 class="results-heading">Your Recipe Discoveries ✨</h3>
+    <h3 class="results-heading" data-i18n="resultsHeading">Your Recipe Discoveries ✨</h3>
 
     <div class="recipe-grid" id="recipeResults">
-        <div class="no-results" style="grid-column:1/-1">
+        <div class="no-results" style="grid-column:1/-1" data-i18n="emptyResults">
             Your next favorite meal is waiting here! ♡
         </div>
     </div>
 </div>
 </section>
 
-<footer>Made with ♡ at The Little Recipe Club</footer>
+<footer data-i18n="footer">Made with ♡ at The Little Recipe Club</footer>
 
 <script>
+
+/* LANGUAGE TRANSLATIONS */
+
+const translations = {
+    en: {
+        navMystery:"Surprise Me", navFridge:"My Fridge", navRecipes:"Recipes",
+        eyebrow:"A little kitchen, a lot of love",
+        heroTitle1:"What's in your", heroTitle2:"fridge?",
+        heroDescription:"Pick your ingredients, fill your little fridge,\nand let us find something delicious for you!",
+        mysteryLabel:"♡ Feeling indecisive? ♡",
+        mysteryTitle:"Let the kitchen decide!",
+        mysteryDescription:"Not sure what to cook today? Let us surprise you\nwith a yummy meal idea.",
+        drawButton:"🎲 Draw a Meal", viewRecipe:"View Recipe ♡", drawAgain:"🔄 Draw Again",
+        kitchenTitle:"Your Little Kitchen 🥣",
+        kitchenSubtitle:"Choose ingredients to add them to your fridge.",
+        availableIngredients:"♡ Available Ingredients",
+        customPlaceholder:"Add your own ingredient...", addButton:"+ Add",
+        fridgeTitle:"My Little Fridge", fridgeInstruction:"Your ingredients are waiting inside ♡",
+        interiorLabel:"Fresh & Lovely ♡", doorTitle:"Little Fridge",
+        doorOpen:"Click to open ♡", doorClose:"Click to close ♡",
+        openHint:"Tap the fridge door to see what's inside!",
+        openHintOpened:"Your little fridge is open! ♡",
+        clearAll:"Clear all", findRecipes:"Find recipes ♡",
+        cookingCorner:"Your Cooking Corner 🍳",
+        cookingSubtitle:"Choose a recipe to see its ingredients and cooking steps.",
+        ingredientsHeading:"🛒 Ingredients", stepsHeading:"👩🏻‍🍳 Cooking Steps",
+        resetChecklist:"Reset checklist", finishCooking:"Finish cooking ♡",
+        detailPlaceholder:"Pick a meal from Mystery Meal or click a recipe to start cooking! ♡",
+        searchTitle:"Let's Find a Recipe! 🍓",
+        searchSubtitle:"Discover something yummy with the ingredients you already have.",
+        customizeMeal:"Customize your meal",
+        cuisine:["Any cuisine","Italian","Chinese","Japanese","Korean","Indonesian","Western","Thai"],
+        cookTime:["Any cooking time","Under 15 minutes","Under 30 minutes","Under 45 minutes"],
+        budget:["Any budget","Budget friendly","Moderate budget"],
+        equipment:["Any cooking equipment","Stovetop","Microwave","Rice cooker","Air fryer","No cooking required"],
+        findRecipesButton:"Find Recipes ♡",
+        searchStatus:"Your fridge ingredients will be used to find recipes.",
+        resultsHeading:"Your Recipe Discoveries ✨",
+        emptyResults:"Your next favorite meal is waiting here! ♡",
+        footer:"Made with ♡ at The Little Recipe Club",
+        insideCount:n=>`${n} ingredients inside`,
+        alreadyInFridge:n=>`${n} is already in your fridge!`,
+        enterIngredient:"Please enter an ingredient first!",
+        duplicateIngredient:"This ingredient is already in your fridge!",
+        confirmClear:"Are you sure you want to empty your fridge?",
+        emptyFridge:"Your fridge is empty! Please add some ingredients first ♡",
+        searching:"Finding delicious ideas for you... ♡",
+        searchingMessage:"🍓 Searching your little kitchen...",
+        serverError:"Something went wrong. Please check your Spring Boot server.",
+        foundResults:(n,q)=>`Found ${n} search results for: ${q}`,
+        noRecipes:"No recipes found. Try adding more ingredients! ♡",
+        connectError:"Oops! We couldn't connect to the recipe server. ♡",
+        serverHelp:"Please make sure Spring Boot is running on localhost:8080.",
+        recipeDiscovery:"Recipe discovery", viewWebsite:"View Website ↗",
+        genericDescription:"Discover this recipe online.",
+        checklistWarning:"You still have some ingredients or steps to check! ♡",
+        completed:(p,c,t)=>`${p}% completed (${c}/${t})`,
+        finished:n=>`Wonderful! You finished cooking ${n}! Enjoy! ♡`,
+        mealTime:"minutes", cuisineLabel:"cuisine", budgetLabel:"budget",
+        equipmentLabel:"equipment", anyCuisine:"Any cuisine",
+        recipeIdea:"A delicious recipe idea for your kitchen."
+    },
+
+    id: {
+        navMystery:"Kejutan", navFridge:"Kulkas Saya", navRecipes:"Resep",
+        eyebrow:"Dapur kecil, penuh cinta",
+        heroTitle1:"Apa isi", heroTitle2:"kulkasmu?",
+        heroDescription:"Pilih bahan makanan, isi kulkas kecilmu,\ndan biarkan kami menemukan resep lezat untukmu!",
+        mysteryLabel:"♡ Bingung mau masak apa? ♡",
+        mysteryTitle:"Biarkan dapur yang memilih!",
+        mysteryDescription:"Tidak tahu mau masak apa hari ini? Biarkan kami\nmemberikan ide makanan yang lezat.",
+        drawButton:"🎲 Pilihkan Makanan", viewRecipe:"Lihat Resep ♡", drawAgain:"🔄 Pilih Lagi",
+        kitchenTitle:"Dapur Kecilmu 🥣",
+        kitchenSubtitle:"Pilih bahan makanan untuk dimasukkan ke kulkas.",
+        availableIngredients:"♡ Bahan Makanan yang Tersedia",
+        customPlaceholder:"Tambahkan bahan makanan...", addButton:"+ Tambah",
+        fridgeTitle:"Kulkas Kecilku", fridgeInstruction:"Bahan makananmu sedang menunggu di dalam ♡",
+        interiorLabel:"Segar & Menyenangkan ♡", doorTitle:"Kulkas Kecil",
+        doorOpen:"Klik untuk membuka ♡", doorClose:"Klik untuk menutup ♡",
+        openHint:"Klik pintu kulkas untuk melihat isinya!",
+        openHintOpened:"Kulkas kecilmu sudah terbuka! ♡",
+        clearAll:"Hapus semua", findRecipes:"Cari resep ♡",
+        cookingCorner:"Sudut Memasakmu 🍳",
+        cookingSubtitle:"Pilih resep untuk melihat bahan dan langkah memasaknya.",
+        ingredientsHeading:"🛒 Bahan-bahan", stepsHeading:"👩🏻‍🍳 Langkah Memasak",
+        resetChecklist:"Atur ulang checklist", finishCooking:"Selesai Memasak ♡",
+        detailPlaceholder:"Pilih makanan dari Surprise Me atau klik resep untuk mulai memasak! ♡",
+        searchTitle:"Ayo Cari Resep! 🍓",
+        searchSubtitle:"Temukan makanan lezat dari bahan-bahan yang sudah kamu punya.",
+        customizeMeal:"Sesuaikan makananmu",
+        cuisine:["Semua masakan","Italia","Tiongkok","Jepang","Korea","Indonesia","Barat","Thailand"],
+        cookTime:["Semua waktu memasak","Di bawah 15 menit","Di bawah 30 menit","Di bawah 45 menit"],
+        budget:["Semua anggaran","Hemat biaya","Anggaran sedang"],
+        equipment:["Semua peralatan memasak","Kompor","Microwave","Rice cooker","Air fryer","Tanpa memasak"],
+        findRecipesButton:"Cari Resep ♡",
+        searchStatus:"Bahan makanan di kulkasmu akan digunakan untuk mencari resep.",
+        resultsHeading:"Penemuan Resepmu ✨",
+        emptyResults:"Makanan favoritmu berikutnya sedang menunggu di sini! ♡",
+        footer:"Dibuat dengan ♡ oleh The Little Recipe Club",
+        insideCount:n=>`${n} bahan makanan di dalam`,
+        alreadyInFridge:n=>`${n} sudah ada di kulkasmu!`,
+        enterIngredient:"Masukkan nama bahan makanan terlebih dahulu!",
+        duplicateIngredient:"Bahan makanan ini sudah ada di kulkasmu!",
+        confirmClear:"Apakah kamu yakin ingin mengosongkan kulkas?",
+        emptyFridge:"Kulkasmu masih kosong! Tambahkan bahan makanan terlebih dahulu ♡",
+        searching:"Sedang mencari ide makanan lezat untukmu... ♡",
+        searchingMessage:"🍓 Sedang mencari di dapur kecilmu...",
+        serverError:"Terjadi kesalahan. Periksa server Spring Boot kamu.",
+        foundResults:(n,q)=>`Ditemukan ${n} hasil pencarian untuk: ${q}`,
+        noRecipes:"Resep tidak ditemukan. Coba tambahkan bahan makanan lain! ♡",
+        connectError:"Ups! Kami tidak dapat terhubung ke server resep. ♡",
+        serverHelp:"Pastikan Spring Boot sedang berjalan di localhost:8080.",
+        recipeDiscovery:"Penemuan resep", viewWebsite:"Lihat Website ↗",
+        genericDescription:"Temukan resep ini secara online.",
+        checklistWarning:"Masih ada bahan atau langkah yang belum kamu centang! ♡",
+        completed:(p,c,t)=>`${p}% selesai (${c}/${t})`,
+        finished:n=>`Hebat! Kamu berhasil memasak ${n}! Selamat menikmati! ♡`,
+        mealTime:"menit", cuisineLabel:"masakan", budgetLabel:"anggaran",
+        equipmentLabel:"peralatan", anyCuisine:"Semua masakan",
+        recipeIdea:"Ide resep lezat untuk dapurmu."
+    },
+
+    zh: {
+        navMystery:"驚喜料理", navFridge:"我的冰箱", navRecipes:"食譜",
+        eyebrow:"小小廚房，滿滿的愛",
+        heroTitle1:"你的冰箱裡有", heroTitle2:"什麼呢？",
+        heroDescription:"選擇食材，放進你的小冰箱，\n讓我們幫你找到美味的料理吧！",
+        mysteryLabel:"♡ 不知道要吃什麼嗎？ ♡",
+        mysteryTitle:"讓廚房幫你決定！",
+        mysteryDescription:"今天不知道要煮什麼嗎？讓我們\n為你推薦一道美味料理吧！",
+        drawButton:"🎲 抽一道料理", viewRecipe:"查看食譜 ♡", drawAgain:"🔄 再抽一次",
+        kitchenTitle:"你的小廚房 🥣",
+        kitchenSubtitle:"選擇食材並將它們加入冰箱。",
+        availableIngredients:"♡ 可選擇的食材",
+        customPlaceholder:"新增自己的食材...", addButton:"+ 新增",
+        fridgeTitle:"我的小冰箱", fridgeInstruction:"你的食材正在裡面等著你 ♡",
+        interiorLabel:"新鮮又美味 ♡", doorTitle:"小冰箱",
+        doorOpen:"點擊開啟 ♡", doorClose:"點擊關閉 ♡",
+        openHint:"點擊冰箱門，看看裡面有什麼！",
+        openHintOpened:"你的小冰箱已經打開了！ ♡",
+        clearAll:"全部清除", findRecipes:"尋找食譜 ♡",
+        cookingCorner:"料理小天地 🍳",
+        cookingSubtitle:"選擇食譜，查看所需食材和烹飪步驟。",
+        ingredientsHeading:"🛒 食材", stepsHeading:"👩🏻‍🍳 烹飪步驟",
+        resetChecklist:"重設清單", finishCooking:"完成料理 ♡",
+        detailPlaceholder:"從驚喜料理抽選，或點擊食譜開始烹飪吧！ ♡",
+        searchTitle:"一起來找食譜吧！ 🍓",
+        searchSubtitle:"使用你現有的食材，發現美味料理。",
+        customizeMeal:"自訂你的料理",
+        cuisine:["所有料理","義大利料理","中式料理","日式料理","韓式料理","印尼料理","西式料理","泰式料理"],
+        cookTime:["不限烹飪時間","15 分鐘內","30 分鐘內","45 分鐘內"],
+        budget:["不限預算","經濟實惠","中等預算"],
+        equipment:["不限烹飪設備","爐具","微波爐","電子鍋","氣炸鍋","免開火料理"],
+        findRecipesButton:"尋找食譜 ♡",
+        searchStatus:"我們會使用冰箱裡的食材幫你尋找食譜。",
+        resultsHeading:"為你找到的食譜 ✨",
+        emptyResults:"下一道最愛的料理正在這裡等著你！ ♡",
+        footer:"The Little Recipe Club 用愛製作 ♡",
+        insideCount:n=>`冰箱裡有 ${n} 種食材`,
+        alreadyInFridge:n=>`${n} 已經在冰箱裡了！`,
+        enterIngredient:"請先輸入食材名稱！",
+        duplicateIngredient:"這個食材已經在冰箱裡了！",
+        confirmClear:"確定要清空冰箱嗎？",
+        emptyFridge:"冰箱是空的！請先加入一些食材 ♡",
+        searching:"正在為你尋找美味料理... ♡",
+        searchingMessage:"🍓 正在搜尋你的小廚房...",
+        serverError:"發生錯誤，請檢查 Spring Boot 伺服器。",
+        foundResults:(n,q)=>`找到 ${n} 筆搜尋結果：${q}`,
+        noRecipes:"找不到食譜，試著加入更多食材吧！ ♡",
+        connectError:"哎呀！無法連接食譜伺服器。 ♡",
+        serverHelp:"請確認 Spring Boot 正在 localhost:8080 執行。",
+        recipeDiscovery:"食譜探索", viewWebsite:"查看網站 ↗",
+        genericDescription:"在線上探索這道食譜。",
+        checklistWarning:"還有食材或步驟尚未勾選喔！ ♡",
+        completed:(p,c,t)=>`${p}% 已完成 (${c}/${t})`,
+        finished:n=>`太棒了！你完成了 ${n}！好好享用吧！ ♡`,
+        mealTime:"分鐘", cuisineLabel:"料理", budgetLabel:"預算",
+        equipmentLabel:"設備", anyCuisine:"所有料理",
+        recipeIdea:"適合你的小廚房的美味食譜。"
+    }
+};
+
+let currentLanguage = localStorage.getItem("recipeClubLanguage") || "en";
+
+function t(key, ...args) {
+    const value = translations[currentLanguage]?.[key] ?? translations.en[key] ?? key;
+    return typeof value === "function" ? value(...args) : value;
+}
+
+function translateStaticPage() {
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        element.textContent = t(key);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        element.placeholder = t(element.dataset.i18nPlaceholder);
+    });
+
+    document.querySelectorAll("[data-i18n-select]").forEach(select => {
+        const key = select.dataset.i18nSelect;
+        const labels = t(key);
+        if (!Array.isArray(labels)) return;
+
+        Array.from(select.options).forEach((option, index) => {
+            if (labels[index]) option.textContent = labels[index];
+        });
+    });
+
+    document.documentElement.lang = currentLanguage === "zh" ? "zh-TW" : currentLanguage;
+    document.title = "The Little Recipe Club";
+}
+
+function changeLanguage(language) {
+    if (!translations[language]) return;
+
+    currentLanguage = language;
+    localStorage.setItem("recipeClubLanguage", language);
+
+    translateStaticPage();
+    renderIngredients();
+    renderFridge();
+
+    if (currentMeal && document.getElementById("detailCard").classList.contains("show")) {
+        showMealDetails(currentMeal, false);
+    }
+
+    if (document.getElementById("drawResult").classList.contains("show") && currentMeal) {
+        updateDrawDisplay();
+    }
+
+    if (lastSearchResults.length > 0) {
+        showRecipes(lastSearchResults);
+    }
+
+    updateProgress();
+}
 
 /* INGREDIENT DATA */
 
@@ -1035,24 +1284,121 @@ const defaultIngredients = [
     {name:"Banana", emoji:"🍌"}
 ];
 
+const ingredientNames = {
+    Egg:{en:"Egg",id:"Telur",zh:"雞蛋"},
+    Milk:{en:"Milk",id:"Susu",zh:"牛奶"},
+    Cheese:{en:"Cheese",id:"Keju",zh:"起司"},
+    Chicken:{en:"Chicken",id:"Ayam",zh:"雞肉"},
+    Rice:{en:"Rice",id:"Nasi",zh:"米飯"},
+    Tomato:{en:"Tomato",id:"Tomat",zh:"番茄"},
+    Potato:{en:"Potato",id:"Kentang",zh:"馬鈴薯"},
+    Onion:{en:"Onion",id:"Bawang bombai",zh:"洋蔥"},
+    Garlic:{en:"Garlic",id:"Bawang putih",zh:"大蒜"},
+    Carrot:{en:"Carrot",id:"Wortel",zh:"紅蘿蔔"},
+    Broccoli:{en:"Broccoli",id:"Brokoli",zh:"花椰菜"},
+    Mushroom:{en:"Mushroom",id:"Jamur",zh:"蘑菇"},
+    Beef:{en:"Beef",id:"Daging sapi",zh:"牛肉"},
+    Fish:{en:"Fish",id:"Ikan",zh:"魚"},
+    Bread:{en:"Bread",id:"Roti",zh:"麵包"},
+    Pasta:{en:"Pasta",id:"Pasta",zh:"義大利麵"},
+    Butter:{en:"Butter",id:"Mentega",zh:"奶油"},
+    Strawberry:{en:"Strawberry",id:"Stroberi",zh:"草莓"},
+    Apple:{en:"Apple",id:"Apel",zh:"蘋果"},
+    Banana:{en:"Banana",id:"Pisang",zh:"香蕉"},
+    Durian:{en:"Durian",id:"Durian",zh:"榴槤"}
+};
+
+function getIngredientName(name) {
+    const normalized = findIngredientKey(name);
+    if (normalized && ingredientNames[normalized]) {
+        return ingredientNames[normalized][currentLanguage] || name;
+    }
+    return name;
+}
+
+function findIngredientKey(name) {
+    const value = String(name).trim().toLowerCase();
+
+    const aliases = {
+        egg:"Egg", eggs:"Egg", telur:"Egg", 雞蛋:"Egg", 蛋:"Egg",
+        milk:"Milk", susu:"Milk", 牛奶:"Milk",
+        cheese:"Cheese", keju:"Cheese", 起司:"Cheese", 芝士:"Cheese",
+        chicken:"Chicken", ayam:"Chicken", 雞肉:"Chicken",
+        rice:"Rice", nasi:"Rice", 米飯:"Rice", 白飯:"Rice",
+        tomato:"Tomato", tomatoes:"Tomato", tomat:"Tomato", 番茄:"Tomato", 西紅柿:"Tomato",
+        potato:"Potato", potatoes:"Potato", kentang:"Potato", 馬鈴薯:"Potato", 土豆:"Potato",
+        onion:"Onion", bawang:"Onion", 洋蔥:"Onion",
+        garlic:"Garlic", "bawang putih":"Garlic", 大蒜:"Garlic", 蒜頭:"Garlic",
+        carrot:"Carrot", wortel:"Carrot", 紅蘿蔔:"Carrot", 胡蘿蔔:"Carrot",
+        broccoli:"Broccoli", brokoli:"Broccoli", 花椰菜:"Broccoli",
+        mushroom:"Mushroom", mushrooms:"Mushroom", jamur:"Mushroom", 蘑菇:"Mushroom",
+        beef:"Beef", "daging sapi":"Beef", 牛肉:"Beef",
+        fish:"Fish", ikan:"Fish", 魚:"Fish",
+        bread:"Bread", roti:"Bread", 麵包:"Bread",
+        pasta:"Pasta", 義大利麵:"Pasta",
+        butter:"Butter", mentega:"Butter", 奶油:"Butter",
+        strawberry:"Strawberry", strawberries:"Strawberry", stroberi:"Strawberry", 草莓:"Strawberry",
+        apple:"Apple", apel:"Apple", 蘋果:"Apple",
+        banana:"Banana", pisang:"Banana", 香蕉:"Banana",
+        durian:"Durian", 榴槤:"Durian", 榴莲:"Durian"
+    };
+
+    return aliases[value] || Object.keys(ingredientNames).find(
+        key => ingredientNames[key].en.toLowerCase() === value
+    ) || null;
+}
+
+/* UNIVERSAL FOOD EMOJI LOOKUP */
+
+const foodEmojiMap = {
+    egg:"🥚", milk:"🥛", cheese:"🧀", chicken:"🍗", rice:"🍚",
+    tomato:"🍅", potato:"🥔", onion:"🧅", garlic:"🧄", carrot:"🥕",
+    broccoli:"🥦", mushroom:"🍄", beef:"🥩", fish:"🐟", bread:"🍞",
+    pasta:"🍝", butter:"🧈", strawberry:"🍓", apple:"🍎", banana:"🍌",
+    durian:"🥭",
+    orange:"🍊", lemon:"🍋", lime:"🍋", watermelon:"🍉", melon:"🍈",
+    pineapple:"🍍", mango:"🥭", grape:"🍇", peach:"🍑", pear:"🍐",
+    cherry:"🍒", blueberry:"🫐", avocado:"🥑", coconut:"🥥",
+    corn:"🌽", cucumber:"🥒", lettuce:"🥬", cabbage:"🥬", spinach:"🥬",
+    pepper:"🫑", chili:"🌶️", chilli:"🌶️", eggplant:"🍆",
+    pumpkin:"🎃", sweetpotato:"🍠", beans:"🫘", peas:"🫛",
+    shrimp:"🦐", prawn:"🦐", crab:"🦀", lobster:"🦞", squid:"🦑",
+    octopus:"🐙", oyster:"🦪", bacon:"🥓", sausage:"🌭",
+    pork:"🥩", turkey:"🦃", duck:"🦆", honey:"🍯",
+    cake:"🍰", cookie:"🍪", chocolate:"🍫", icecream:"🍨",
+    yogurt:"🥛", coffee:"☕", tea:"🍵", juice:"🧃",
+    water:"💧", flour:"🌾", salt:"🧂", breadroll:"🥖"
+};
+
+function getEmoji(name) {
+    const key = findIngredientKey(name);
+    if (key && defaultIngredients.some(item => item.name === key)) {
+        return defaultIngredients.find(item => item.name === key).emoji;
+    }
+
+    const normalized = String(name).toLowerCase()
+        .replace(/[^a-z]/g, "");
+
+    if (foodEmojiMap[normalized]) return foodEmojiMap[normalized];
+
+    const words = String(name).toLowerCase().split(/[\s-]+/);
+    for (const word of words) {
+        if (foodEmojiMap[word]) return foodEmojiMap[word];
+    }
+
+    if (normalized.includes("durian")) return "🥭";
+
+    return "🥬";
+}
+
 /* BUILT-IN RECIPE COLLECTION */
 
 const mealIdeas = [
     {
-        name:"Mashed Potatoes",
-        emoji:"🥔",
-        time:30,
-        cuisine:"Western",
-        budget:"Budget friendly",
-        equipment:"Stovetop",
+        name:"Mashed Potatoes", emoji:"🥔", time:30,
+        cuisine:"Western", budget:"Budget friendly", equipment:"Stovetop",
         description:"Creamy, buttery mashed potatoes. A simple and comforting side dish!",
-        ingredients:[
-            "3 medium potatoes",
-            "2 tablespoons butter",
-            "1/4 cup milk",
-            "A pinch of salt",
-            "A little black pepper"
-        ],
+        ingredients:["3 medium potatoes","2 tablespoons butter","1/4 cup milk","A pinch of salt","A little black pepper"],
         steps:[
             "Wash, peel and cut the potatoes into small pieces.",
             "Boil the potatoes for about 15–20 minutes until soft.",
@@ -1063,20 +1409,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Garlic Butter Pasta",
-        emoji:"🍝",
-        time:20,
-        cuisine:"Italian",
-        budget:"Budget friendly",
-        equipment:"Stovetop",
+        name:"Garlic Butter Pasta", emoji:"🍝", time:20,
+        cuisine:"Italian", budget:"Budget friendly", equipment:"Stovetop",
         description:"A quick pasta with fragrant garlic and buttery sauce.",
-        ingredients:[
-            "150g pasta",
-            "2 cloves garlic",
-            "2 tablespoons butter",
-            "Salt and pepper",
-            "Parmesan cheese (optional)"
-        ],
+        ingredients:["150g pasta","2 cloves garlic","2 tablespoons butter","Salt and pepper","Parmesan cheese (optional)"],
         steps:[
             "Boil pasta in salted water until cooked.",
             "Mince the garlic.",
@@ -1087,21 +1423,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Egg Fried Rice",
-        emoji:"🍳",
-        time:15,
-        cuisine:"Chinese",
-        budget:"Budget friendly",
-        equipment:"Stovetop",
+        name:"Egg Fried Rice", emoji:"🍳", time:15,
+        cuisine:"Chinese", budget:"Budget friendly", equipment:"Stovetop",
         description:"A quick and delicious way to use leftover rice and eggs.",
-        ingredients:[
-            "1 bowl cooked rice",
-            "1 egg",
-            "1 clove garlic",
-            "1 tablespoon cooking oil",
-            "Soy sauce",
-            "Spring onion (optional)"
-        ],
+        ingredients:["1 bowl cooked rice","1 egg","1 clove garlic","1 tablespoon cooking oil","Soy sauce","Spring onion (optional)"],
         steps:[
             "Crack the egg into a bowl and beat it.",
             "Heat oil in a pan.",
@@ -1112,20 +1437,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Korean Egg Rice",
-        emoji:"🍚",
-        time:10,
-        cuisine:"Korean",
-        budget:"Budget friendly",
-        equipment:"Stovetop",
+        name:"Korean Egg Rice", emoji:"🍚", time:10,
+        cuisine:"Korean", budget:"Budget friendly", equipment:"Stovetop",
         description:"A simple rice bowl with egg, sesame oil and soy sauce.",
-        ingredients:[
-            "1 bowl cooked rice",
-            "1 egg",
-            "1 teaspoon sesame oil",
-            "1 teaspoon soy sauce",
-            "Sesame seeds"
-        ],
+        ingredients:["1 bowl cooked rice","1 egg","1 teaspoon sesame oil","1 teaspoon soy sauce","Sesame seeds"],
         steps:[
             "Cook the egg sunny-side up or scrambled.",
             "Place warm rice in a bowl.",
@@ -1135,20 +1450,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Japanese Tamago Rice",
-        emoji:"🥚",
-        time:10,
-        cuisine:"Japanese",
-        budget:"Budget friendly",
-        equipment:"Rice cooker",
+        name:"Japanese Tamago Rice", emoji:"🥚", time:10,
+        cuisine:"Japanese", budget:"Budget friendly", equipment:"Rice cooker",
         description:"A comforting Japanese-inspired egg and rice bowl.",
-        ingredients:[
-            "1 bowl warm rice",
-            "1 egg",
-            "1 teaspoon soy sauce",
-            "Spring onion",
-            "Sesame seeds"
-        ],
+        ingredients:["1 bowl warm rice","1 egg","1 teaspoon soy sauce","Spring onion","Sesame seeds"],
         steps:[
             "Prepare a bowl of warm rice.",
             "Cook the egg to your preference.",
@@ -1158,20 +1463,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Chicken Rice Bowl",
-        emoji:"🍗",
-        time:30,
-        cuisine:"Asian",
-        budget:"Moderate budget",
-        equipment:"Stovetop",
+        name:"Chicken Rice Bowl", emoji:"🍗", time:30,
+        cuisine:"Asian", budget:"Moderate budget", equipment:"Stovetop",
         description:"A filling chicken and rice bowl for lunch or dinner.",
-        ingredients:[
-            "1 chicken breast",
-            "1 bowl cooked rice",
-            "1 clove garlic",
-            "1 tablespoon soy sauce",
-            "Salt and pepper"
-        ],
+        ingredients:["1 chicken breast","1 bowl cooked rice","1 clove garlic","1 tablespoon soy sauce","Salt and pepper"],
         steps:[
             "Cut chicken into bite-sized pieces.",
             "Season with salt and pepper.",
@@ -1182,20 +1477,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Banana Pancakes",
-        emoji:"🥞",
-        time:20,
-        cuisine:"Western",
-        budget:"Budget friendly",
-        equipment:"Stovetop",
+        name:"Banana Pancakes", emoji:"🥞", time:20,
+        cuisine:"Western", budget:"Budget friendly", equipment:"Stovetop",
         description:"Soft and fluffy pancakes with naturally sweet banana.",
-        ingredients:[
-            "1 ripe banana",
-            "1 egg",
-            "1/2 cup flour",
-            "1/4 cup milk",
-            "A little butter"
-        ],
+        ingredients:["1 ripe banana","1 egg","1/2 cup flour","1/4 cup milk","A little butter"],
         steps:[
             "Mash the banana in a bowl.",
             "Add egg, flour and milk.",
@@ -1206,20 +1491,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Tomato Egg Stir Fry",
-        emoji:"🍅",
-        time:15,
-        cuisine:"Chinese",
-        budget:"Budget friendly",
-        equipment:"Stovetop",
+        name:"Tomato Egg Stir Fry", emoji:"🍅", time:15,
+        cuisine:"Chinese", budget:"Budget friendly", equipment:"Stovetop",
         description:"A classic quick dish with juicy tomatoes and fluffy eggs.",
-        ingredients:[
-            "2 tomatoes",
-            "2 eggs",
-            "1 teaspoon sugar",
-            "Salt",
-            "Cooking oil"
-        ],
+        ingredients:["2 tomatoes","2 eggs","1 teaspoon sugar","Salt","Cooking oil"],
         steps:[
             "Cut tomatoes into wedges.",
             "Beat eggs in a bowl.",
@@ -1230,19 +1505,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Cheese Toast",
-        emoji:"🧀",
-        time:10,
-        cuisine:"Western",
-        budget:"Budget friendly",
-        equipment:"Microwave",
+        name:"Cheese Toast", emoji:"🧀", time:10,
+        cuisine:"Western", budget:"Budget friendly", equipment:"Microwave",
         description:"A quick cheesy snack for busy days.",
-        ingredients:[
-            "2 slices bread",
-            "2 slices cheese",
-            "Butter",
-            "Black pepper"
-        ],
+        ingredients:["2 slices bread","2 slices cheese","Butter","Black pepper"],
         steps:[
             "Place cheese on the bread.",
             "Add a little butter.",
@@ -1252,21 +1518,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Chicken Fried Rice",
-        emoji:"🍗",
-        time:25,
-        cuisine:"Asian",
-        budget:"Moderate budget",
-        equipment:"Stovetop",
+        name:"Chicken Fried Rice", emoji:"🍗", time:25,
+        cuisine:"Asian", budget:"Moderate budget", equipment:"Stovetop",
         description:"A hearty fried rice with chicken and vegetables.",
-        ingredients:[
-            "1 bowl cooked rice",
-            "100g chicken",
-            "1 egg",
-            "1 clove garlic",
-            "Carrot",
-            "Soy sauce"
-        ],
+        ingredients:["1 bowl cooked rice","100g chicken","1 egg","1 clove garlic","Carrot","Soy sauce"],
         steps:[
             "Cut chicken into small pieces.",
             "Cook chicken thoroughly in a pan.",
@@ -1277,19 +1532,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Strawberry Milk",
-        emoji:"🍓",
-        time:5,
-        cuisine:"Western",
-        budget:"Budget friendly",
-        equipment:"No cooking",
+        name:"Strawberry Milk", emoji:"🍓", time:5,
+        cuisine:"Western", budget:"Budget friendly", equipment:"No cooking",
         description:"A sweet and refreshing strawberry milk drink.",
-        ingredients:[
-            "5 strawberries",
-            "1 cup milk",
-            "1 teaspoon sugar or honey",
-            "Ice cubes"
-        ],
+        ingredients:["5 strawberries","1 cup milk","1 teaspoon sugar or honey","Ice cubes"],
         steps:[
             "Wash and cut the strawberries.",
             "Mash strawberries with sugar or honey.",
@@ -1299,20 +1545,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Air Fryer Potato Wedges",
-        emoji:"🍟",
-        time:30,
-        cuisine:"Western",
-        budget:"Budget friendly",
-        equipment:"Air fryer",
+        name:"Air Fryer Potato Wedges", emoji:"🍟", time:30,
+        cuisine:"Western", budget:"Budget friendly", equipment:"Air fryer",
         description:"Crispy potato wedges with a soft centre.",
-        ingredients:[
-            "2 potatoes",
-            "1 tablespoon oil",
-            "Salt",
-            "Paprika",
-            "Black pepper"
-        ],
+        ingredients:["2 potatoes","1 tablespoon oil","Salt","Paprika","Black pepper"],
         steps:[
             "Wash potatoes and cut into wedges.",
             "Pat them dry.",
@@ -1323,19 +1559,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Fresh Strawberry Bowl",
-        emoji:"🍓",
-        time:5,
-        cuisine:"Western",
-        budget:"Budget friendly",
-        equipment:"No cooking",
+        name:"Fresh Strawberry Bowl", emoji:"🍓", time:5,
+        cuisine:"Western", budget:"Budget friendly", equipment:"No cooking",
         description:"A fresh fruit bowl for a light snack.",
-        ingredients:[
-            "Strawberries",
-            "Banana",
-            "Apple",
-            "Yogurt (optional)"
-        ],
+        ingredients:["Strawberries","Banana","Apple","Yogurt (optional)"],
         steps:[
             "Wash all the fruits.",
             "Cut fruit into bite-sized pieces.",
@@ -1345,20 +1572,10 @@ const mealIdeas = [
         ]
     },
     {
-        name:"Simple Garlic Broccoli",
-        emoji:"🥦",
-        time:15,
-        cuisine:"Asian",
-        budget:"Budget friendly",
-        equipment:"Stovetop",
+        name:"Simple Garlic Broccoli", emoji:"🥦", time:15,
+        cuisine:"Asian", budget:"Budget friendly", equipment:"Stovetop",
         description:"A simple vegetable side dish with garlic.",
-        ingredients:[
-            "1 cup broccoli",
-            "2 cloves garlic",
-            "1 tablespoon oil",
-            "Salt",
-            "A little water"
-        ],
+        ingredients:["1 cup broccoli","2 cloves garlic","1 tablespoon oil","Salt","A little water"],
         steps:[
             "Wash and cut broccoli.",
             "Mince the garlic.",
@@ -1369,6 +1586,197 @@ const mealIdeas = [
         ]
     }
 ];
+
+/* RECIPE TRANSLATION FOR BUILT-IN MEALS */
+
+const mealTranslations = {
+    id: {
+        "Mashed Potatoes":{
+            name:"Kentang Tumbuk",
+            description:"Kentang tumbuk lembut dan creamy dengan mentega. Hidangan pendamping yang sederhana dan menghangatkan!",
+            ingredients:["3 kentang ukuran sedang","2 sendok makan mentega","1/4 cangkir susu","Sedikit garam","Sedikit lada hitam"],
+            steps:["Cuci, kupas, dan potong kentang menjadi bagian kecil.","Rebus kentang sekitar 15–20 menit sampai lunak.","Tiriskan air dengan hati-hati.","Tumbuk kentang sampai halus.","Tambahkan mentega, susu, garam, dan lada.","Aduk rata dan sajikan selagi hangat!"]
+        },
+        "Garlic Butter Pasta":{
+            name:"Pasta Mentega Bawang Putih",
+            description:"Pasta cepat dan lezat dengan aroma bawang putih dan saus mentega.",
+            ingredients:["150g pasta","2 siung bawang putih","2 sendok makan mentega","Garam dan lada","Keju parmesan (opsional)"],
+            steps:["Rebus pasta dalam air garam hingga matang.","Cincang bawang putih.","Lelehkan mentega di wajan.","Tambahkan bawang putih dan masak hingga harum.","Masukkan pasta dan sedikit air rebusan pasta.","Bumbui dan aduk sebelum disajikan."]
+        },
+        "Egg Fried Rice":{
+            name:"Nasi Goreng Telur",
+            description:"Cara cepat dan lezat untuk menggunakan nasi sisa dan telur.",
+            ingredients:["1 mangkuk nasi matang","1 telur","1 siung bawang putih","1 sendok makan minyak","Kecap asin","Daun bawang (opsional)"],
+            steps:["Pecahkan telur ke mangkuk dan kocok.","Panaskan minyak di wajan.","Orak-arik telur hingga hampir matang.","Tambahkan bawang putih dan nasi.","Tambahkan kecap asin dan tumis.","Tambahkan hiasan dan sajikan!"]
+        },
+        "Korean Egg Rice":{
+            name:"Nasi Telur Korea",
+            description:"Semangkuk nasi sederhana dengan telur, minyak wijen, dan kecap asin.",
+            ingredients:["1 mangkuk nasi matang","1 telur","1 sendok teh minyak wijen","1 sendok teh kecap asin","Biji wijen"],
+            steps:["Masak telur mata sapi atau orak-arik.","Letakkan nasi hangat di mangkuk.","Tambahkan telur di atasnya.","Tuangkan minyak wijen dan kecap asin.","Taburkan biji wijen dan nikmati."]
+        },
+        "Japanese Tamago Rice":{
+            name:"Nasi Telur Jepang",
+            description:"Semangkuk nasi dan telur ala Jepang yang nyaman disantap.",
+            ingredients:["1 mangkuk nasi hangat","1 telur","1 sendok teh kecap asin","Daun bawang","Biji wijen"],
+            steps:["Siapkan semangkuk nasi hangat.","Masak telur sesuai selera.","Letakkan telur di atas nasi.","Tambahkan kecap asin.","Hiasi dengan daun bawang dan biji wijen."]
+        },
+        "Chicken Rice Bowl":{
+            name:"Rice Bowl Ayam",
+            description:"Semangkuk nasi dengan ayam yang mengenyangkan untuk makan siang atau malam.",
+            ingredients:["1 dada ayam","1 mangkuk nasi matang","1 siung bawang putih","1 sendok makan kecap asin","Garam dan lada"],
+            steps:["Potong ayam menjadi ukuran kecil.","Bumbui dengan garam dan lada.","Panaskan minyak dan tumis bawang putih.","Tambahkan ayam dan masak hingga matang.","Tambahkan kecap asin dan aduk.","Sajikan di atas nasi hangat."]
+        },
+        "Banana Pancakes":{
+            name:"Pancake Pisang",
+            description:"Pancake lembut dan empuk dengan rasa manis alami dari pisang.",
+            ingredients:["1 pisang matang","1 telur","1/2 cangkir tepung","1/4 cangkir susu","Sedikit mentega"],
+            steps:["Hancurkan pisang di dalam mangkuk.","Tambahkan telur, tepung, dan susu.","Aduk hingga tercampur.","Panaskan wajan dengan sedikit mentega.","Tuangkan adonan dalam porsi kecil.","Balik saat gelembung muncul dan masak sisi lainnya."]
+        },
+        "Tomato Egg Stir Fry":{
+            name:"Tumis Telur Tomat",
+            description:"Hidangan cepat klasik dengan tomat segar dan telur lembut.",
+            ingredients:["2 tomat","2 telur","1 sendok teh gula","Garam","Minyak goreng"],
+            steps:["Potong tomat menjadi beberapa bagian.","Kocok telur dalam mangkuk.","Orak-arik telur di wajan panas lalu sisihkan.","Masak tomat hingga lunak.","Bumbui dengan garam dan gula.","Masukkan kembali telur dan aduk."]
+        },
+        "Cheese Toast":{
+            name:"Roti Panggang Keju",
+            description:"Camilan keju yang cepat untuk hari-hari sibuk.",
+            ingredients:["2 lembar roti","2 lembar keju","Mentega","Lada hitam"],
+            steps:["Letakkan keju di atas roti.","Tambahkan sedikit mentega.","Panaskan di microwave atau toaster hingga keju meleleh.","Tambahkan lada hitam.","Biarkan agak dingin sebelum dimakan."]
+        },
+        "Chicken Fried Rice":{
+            name:"Nasi Goreng Ayam",
+            description:"Nasi goreng lezat dengan ayam dan sayuran.",
+            ingredients:["1 mangkuk nasi matang","100g ayam","1 telur","1 siung bawang putih","Wortel","Kecap asin"],
+            steps:["Potong ayam menjadi bagian kecil.","Masak ayam hingga matang di wajan.","Tambahkan bawang putih dan wortel.","Tambahkan telur dan orak-arik.","Masukkan nasi dan kecap asin.","Tumis sampai semuanya panas."]
+        },
+        "Strawberry Milk":{
+            name:"Susu Stroberi",
+            description:"Minuman susu stroberi yang manis dan menyegarkan.",
+            ingredients:["5 stroberi","1 cangkir susu","1 sendok teh gula atau madu","Es batu"],
+            steps:["Cuci dan potong stroberi.","Hancurkan stroberi dengan gula atau madu.","Tambahkan susu.","Aduk hingga tercampur.","Tambahkan es dan nikmati!"]
+        },
+        "Air Fryer Potato Wedges":{
+            name:"Kentang Wedges Air Fryer",
+            description:"Kentang wedges renyah di luar dan lembut di dalam.",
+            ingredients:["2 kentang","1 sendok makan minyak","Garam","Paprika bubuk","Lada hitam"],
+            steps:["Cuci kentang dan potong memanjang.","Keringkan kentang.","Campur dengan minyak dan bumbu.","Panaskan air fryer.","Masak pada suhu 190°C sekitar 15–20 menit.","Goyangkan keranjang di tengah proses lalu sajikan."]
+        },
+        "Fresh Strawberry Bowl":{
+            name:"Mangkuk Stroberi Segar",
+            description:"Mangkuk buah segar untuk camilan ringan.",
+            ingredients:["Stroberi","Pisang","Apel","Yogurt (opsional)"],
+            steps:["Cuci semua buah.","Potong buah menjadi ukuran kecil.","Letakkan semuanya di mangkuk.","Tambahkan yogurt jika suka.","Nikmati selagi segar!"]
+        },
+        "Simple Garlic Broccoli":{
+            name:"Brokoli Bawang Putih",
+            description:"Hidangan sayuran sederhana dengan bawang putih.",
+            ingredients:["1 cangkir brokoli","2 siung bawang putih","1 sendok makan minyak","Garam","Sedikit air"],
+            steps:["Cuci dan potong brokoli.","Cincang bawang putih.","Panaskan minyak di wajan.","Tambahkan bawang putih dan brokoli.","Tambahkan sedikit air dan tutup sebentar.","Bumbui dan sajikan."]
+        }
+    },
+
+    zh: {
+        "Mashed Potatoes":{
+            name:"奶油馬鈴薯泥",
+            description:"加入奶油的綿密馬鈴薯泥，是簡單又溫暖的配菜！",
+            ingredients:["3 顆中型馬鈴薯","2 湯匙奶油","1/4 杯牛奶","少許鹽","少許黑胡椒"],
+            steps:["將馬鈴薯洗淨、去皮並切成小塊。","將馬鈴薯煮約 15–20 分鐘，直到變軟。","小心瀝乾水分。","將馬鈴薯壓成泥。","加入奶油、牛奶、鹽和胡椒。","攪拌均勻後趁熱享用！"]
+        },
+        "Garlic Butter Pasta":{
+            name:"蒜香奶油義大利麵",
+            description:"帶有蒜香與奶油香氣的快速義大利麵。",
+            ingredients:["150g 義大利麵","2 瓣大蒜","2 湯匙奶油","鹽和胡椒","帕瑪森起司（可選）"],
+            steps:["將義大利麵放入鹽水中煮熟。","切碎大蒜。","在平底鍋中融化奶油。","加入大蒜炒香。","加入義大利麵和少許煮麵水。","調味並攪拌均勻後即可享用。"]
+        },
+        "Egg Fried Rice":{
+            name:"蛋炒飯",
+            description:"利用剩飯和雞蛋快速做出美味料理。",
+            ingredients:["1 碗熟飯","1 顆雞蛋","1 瓣大蒜","1 湯匙食用油","醬油","蔥花（可選）"],
+            steps:["將雞蛋打入碗中並攪拌。","在鍋中加熱食用油。","將雞蛋炒至半熟。","加入大蒜和白飯。","加入醬油拌炒。","加入配料後即可上桌！"]
+        },
+        "Korean Egg Rice":{
+            name:"韓式雞蛋拌飯",
+            description:"搭配雞蛋、香油和醬油的簡單飯碗。",
+            ingredients:["1 碗熟飯","1 顆雞蛋","1 茶匙香油","1 茶匙醬油","白芝麻"],
+            steps:["將雞蛋煎成太陽蛋或炒蛋。","將熱飯放入碗中。","把雞蛋放在飯上。","淋上香油和醬油。","撒上芝麻即可享用。"]
+        },
+        "Japanese Tamago Rice":{
+            name:"日式雞蛋飯",
+            description:"簡單又溫暖的日式雞蛋飯。",
+            ingredients:["1 碗熱飯","1 顆雞蛋","1 茶匙醬油","青蔥","白芝麻"],
+            steps:["準備一碗熱飯。","依照喜好烹調雞蛋。","將雞蛋放在飯上。","加入醬油。","以青蔥和芝麻點綴。"]
+        },
+        "Chicken Rice Bowl":{
+            name:"雞肉飯碗",
+            description:"適合午餐或晚餐的雞肉飯碗。",
+            ingredients:["1 塊雞胸肉","1 碗熟飯","1 瓣大蒜","1 湯匙醬油","鹽和胡椒"],
+            steps:["將雞肉切成小塊。","加入鹽和胡椒調味。","加熱油並炒香大蒜。","加入雞肉並充分煮熟。","加入醬油拌炒。","將雞肉放在熱飯上即可享用。"]
+        },
+        "Banana Pancakes":{
+            name:"香蕉鬆餅",
+            description:"帶有天然香蕉甜味的柔軟鬆餅。",
+            ingredients:["1 根熟香蕉","1 顆雞蛋","1/2 杯麵粉","1/4 杯牛奶","少許奶油"],
+            steps:["在碗中壓碎香蕉。","加入雞蛋、麵粉和牛奶。","攪拌均勻。","在平底鍋中加入少許奶油並加熱。","倒入少量麵糊。","出現氣泡後翻面，煎熟另一面。"]
+        },
+        "Tomato Egg Stir Fry":{
+            name:"番茄炒蛋",
+            description:"多汁番茄搭配滑嫩雞蛋的經典快速料理。",
+            ingredients:["2 顆番茄","2 顆雞蛋","1 茶匙糖","鹽","食用油"],
+            steps:["將番茄切成小塊。","在碗中打散雞蛋。","在熱鍋中炒蛋，然後先盛起。","將番茄炒至軟化。","加入鹽和糖調味。","將雞蛋放回鍋中拌炒。"]
+        },
+        "Cheese Toast":{
+            name:"起司吐司",
+            description:"適合忙碌日子的快速起司點心。",
+            ingredients:["2 片吐司","2 片起司","奶油","黑胡椒"],
+            steps:["將起司放在吐司上。","加入少許奶油。","放入微波爐或烤麵包機加熱至起司融化。","撒上黑胡椒。","稍微放涼後即可享用。"]
+        },
+        "Chicken Fried Rice":{
+            name:"雞肉炒飯",
+            description:"加入雞肉和蔬菜的豐盛炒飯。",
+            ingredients:["1 碗熟飯","100g 雞肉","1 顆雞蛋","1 瓣大蒜","紅蘿蔔","醬油"],
+            steps:["將雞肉切成小塊。","在鍋中將雞肉充分煮熟。","加入大蒜和紅蘿蔔。","加入雞蛋並炒熟。","加入白飯和醬油。","拌炒至所有食材都熱透。"]
+        },
+        "Strawberry Milk":{
+            name:"草莓牛奶",
+            description:"香甜又清爽的草莓牛奶飲品。",
+            ingredients:["5 顆草莓","1 杯牛奶","1 茶匙糖或蜂蜜","冰塊"],
+            steps:["將草莓洗淨並切塊。","將草莓與糖或蜂蜜壓碎。","加入牛奶。","攪拌均勻。","加入冰塊即可享用！"]
+        },
+        "Air Fryer Potato Wedges":{
+            name:"氣炸馬鈴薯角",
+            description:"外酥內軟的馬鈴薯角。",
+            ingredients:["2 顆馬鈴薯","1 湯匙油","鹽","紅椒粉","黑胡椒"],
+            steps:["將馬鈴薯洗淨並切成角狀。","將表面水分擦乾。","與油和調味料混合。","預熱氣炸鍋。","以 190°C 氣炸約 15–20 分鐘。","中途搖晃炸籃，完成後即可享用。"]
+        },
+        "Fresh Strawberry Bowl":{
+            name:"新鮮草莓水果碗",
+            description:"適合輕食點心的新鮮水果碗。",
+            ingredients:["草莓","香蕉","蘋果","優格（可選）"],
+            steps:["將所有水果洗淨。","將水果切成適口大小。","把水果放入碗中。","依喜好加入優格。","趁新鮮享用！"]
+        },
+        "Simple Garlic Broccoli":{
+            name:"蒜香花椰菜",
+            description:"搭配大蒜的簡單蔬菜料理。",
+            ingredients:["1 杯花椰菜","2 瓣大蒜","1 湯匙油","鹽","少許水"],
+            steps:["將花椰菜洗淨並切好。","切碎大蒜。","在鍋中加熱食用油。","加入大蒜和花椰菜。","加入少許水並短暫蓋上鍋蓋。","調味後即可享用。"]
+        }
+    }
+};
+
+function getLocalizedMeal(meal) {
+    const translated = mealTranslations[currentLanguage]?.[meal.name];
+    if (!translated) return meal;
+
+    return {
+        ...meal,
+        name:translated.name,
+        description:translated.description,
+        ingredients:translated.ingredients,
+        steps:translated.steps
+    };
+}
 
 /* FRIDGE STORAGE */
 
@@ -1385,18 +1793,10 @@ let fridgeIsOpen = false;
 let currentMeal = null;
 let previousMealNames = [];
 let activeChecklist = [];
+let lastSearchResults = [];
 
 function saveFridge() {
     localStorage.setItem("littleFridge", JSON.stringify(fridgeItems));
-}
-
-/* EMOJI */
-
-function getEmoji(name) {
-    const found = defaultIngredients.find(
-        item => item.name.toLowerCase() === name.toLowerCase()
-    );
-    return found ? found.emoji : "🥬";
 }
 
 /* AVAILABLE INGREDIENTS */
@@ -1414,7 +1814,7 @@ function renderIngredients() {
         emoji.textContent = item.emoji;
 
         const name = document.createElement("span");
-        name.textContent = item.name;
+        name.textContent = getIngredientName(item.name);
 
         div.appendChild(emoji);
         div.appendChild(name);
@@ -1431,12 +1831,13 @@ function renderFridge() {
     const hint = document.getElementById("openHint");
     const door = document.getElementById("fridgeDoor");
 
-    count.textContent = fridgeItems.length + " ingredients inside";
+    count.textContent = t("insideCount", fridgeItems.length);
     door.setAttribute("aria-expanded", fridgeIsOpen);
 
-    hint.textContent = fridgeIsOpen
-        ? "Your little fridge is open! ♡"
-        : "Tap the fridge door to see what's inside!";
+    hint.textContent = fridgeIsOpen ? t("openHintOpened") : t("openHint");
+
+    const doorText = door.querySelector(".door-small-text");
+    doorText.textContent = fridgeIsOpen ? t("doorClose") : t("doorOpen");
 
     const shelves = [
         document.getElementById("shelf1"),
@@ -1448,8 +1849,15 @@ function renderFridge() {
     shelves.forEach(shelf => shelf.innerHTML = "");
 
     if (fridgeItems.length === 0) {
-        shelves[0].innerHTML =
-            '<span class="interior-empty">Nothing here yet! Add some yummy ingredients ♡</span>';
+        const empty = document.createElement("span");
+        empty.className = "interior-empty";
+        empty.textContent = currentLanguage === "id"
+            ? "Belum ada bahan makanan! Tambahkan sesuatu yang lezat ♡"
+            : currentLanguage === "zh"
+            ? "這裡還沒有食材！快加入一些美味食材吧 ♡"
+            : "Nothing here yet! Add some yummy ingredients ♡";
+
+        shelves[0].appendChild(empty);
         return;
     }
 
@@ -1458,7 +1866,11 @@ function renderFridge() {
 
         const food = document.createElement("div");
         food.className = "inside-item";
-        food.title = "Click to remove " + item;
+        food.title = currentLanguage === "id"
+            ? "Klik untuk menghapus " + item
+            : currentLanguage === "zh"
+            ? "點擊移除 " + item
+            : "Click to remove " + item;
 
         const emoji = document.createElement("span");
         emoji.className = "food-emoji";
@@ -1466,7 +1878,7 @@ function renderFridge() {
 
         const name = document.createElement("span");
         name.className = "food-name";
-        name.textContent = item;
+        name.textContent = getIngredientName(item);
 
         food.appendChild(emoji);
         food.appendChild(name);
@@ -1483,10 +1895,6 @@ function toggleFridge() {
     fridgeIsOpen = !fridgeIsOpen;
 
     door.classList.toggle("open", fridgeIsOpen);
-
-    door.querySelector(".door-small-text").textContent =
-        fridgeIsOpen ? "Click to close ♡" : "Click to open ♡";
-
     renderFridge();
 }
 
@@ -1494,7 +1902,7 @@ function toggleFridge() {
 
 function addIngredient(name) {
     if (fridgeItems.some(item => item.toLowerCase() === name.toLowerCase())) {
-        alert(name + " is already in your fridge!");
+        alert(t("alreadyInFridge", getIngredientName(name)));
         return;
     }
 
@@ -1516,7 +1924,7 @@ function removeIngredient(index) {
 function clearFridge() {
     if (fridgeItems.length === 0) return;
 
-    if (confirm("Are you sure you want to empty your fridge?")) {
+    if (confirm(t("confirmClear"))) {
         fridgeItems = [];
         saveFridge();
         renderFridge();
@@ -1530,12 +1938,12 @@ function addCustomIngredient() {
     const name = input.value.trim();
 
     if (!name) {
-        alert("Please enter an ingredient first!");
+        alert(t("enterIngredient"));
         return;
     }
 
     if (fridgeItems.some(item => item.toLowerCase() === name.toLowerCase())) {
-        alert("This ingredient is already in your fridge!");
+        alert(t("duplicateIngredient"));
         return;
     }
 
@@ -1571,50 +1979,59 @@ function drawMeal() {
     currentMeal = availableMeals[randomIndex];
 
     previousMealNames.push(currentMeal.name);
+    updateDrawDisplay();
 
-    document.getElementById("drawEmoji").textContent = currentMeal.emoji;
-    document.getElementById("drawName").textContent = currentMeal.name;
-    document.getElementById("drawDescription").textContent = currentMeal.description;
+    document.getElementById("drawResult").classList.add("show");
+}
+
+function updateDrawDisplay() {
+    if (!currentMeal) return;
+
+    const meal = getLocalizedMeal(currentMeal);
+
+    document.getElementById("drawEmoji").textContent = meal.emoji;
+    document.getElementById("drawName").textContent = meal.name;
+    document.getElementById("drawDescription").textContent = meal.description;
 
     const meta = document.getElementById("drawMeta");
     meta.innerHTML = "";
 
     [
-        "⏱ " + currentMeal.time + " minutes",
-        "🍽 " + currentMeal.cuisine,
-        "💰 " + currentMeal.budget,
-        "🍳 " + currentMeal.equipment
+        "⏱ " + meal.time + " " + t("mealTime"),
+        "🍽 " + meal.cuisine,
+        "💰 " + meal.budget,
+        "🍳 " + meal.equipment
     ].forEach(text => {
         const pill = document.createElement("span");
         pill.className = "pill";
         pill.textContent = text;
         meta.appendChild(pill);
     });
-
-    document.getElementById("drawResult").classList.add("show");
 }
 
 /* RECIPE DETAIL DISPLAY */
 
-function showMealDetails(meal) {
+function showMealDetails(meal, shouldScroll = true) {
     if (!meal) return;
 
     currentMeal = meal;
+    const displayMeal = getLocalizedMeal(meal);
+
     activeChecklist = [];
 
-    document.getElementById("detailEmoji").textContent = meal.emoji || "🍽️";
-    document.getElementById("detailName").textContent = meal.name;
+    document.getElementById("detailEmoji").textContent = displayMeal.emoji || "🍽️";
+    document.getElementById("detailName").textContent = displayMeal.name;
     document.getElementById("detailDescription").textContent =
-        meal.description || "A delicious recipe idea for your kitchen.";
+        displayMeal.description || t("recipeIdea");
 
     const meta = document.getElementById("detailMeta");
     meta.innerHTML = "";
 
     [
-        "⏱ " + (meal.time || "Varies") + (typeof meal.time === "number" ? " minutes" : ""),
-        "🍽 " + (meal.cuisine || "Any cuisine"),
-        "💰 " + (meal.budget || "Any budget"),
-        "🍳 " + (meal.equipment || "Any equipment")
+        "⏱ " + (displayMeal.time || "Varies") + (typeof displayMeal.time === "number" ? " " + t("mealTime") : ""),
+        "🍽 " + displayMeal.cuisine,
+        "💰 " + displayMeal.budget,
+        "🍳 " + displayMeal.equipment
     ].forEach(text => {
         const pill = document.createElement("span");
         pill.className = "pill";
@@ -1628,7 +2045,7 @@ function showMealDetails(meal) {
     ingredientsList.innerHTML = "";
     stepsList.innerHTML = "";
 
-    (meal.ingredients || []).forEach((ingredient, index) => {
+    (displayMeal.ingredients || []).forEach(ingredient => {
         const li = document.createElement("li");
         const label = document.createElement("label");
         const checkbox = document.createElement("input");
@@ -1636,7 +2053,6 @@ function showMealDetails(meal) {
 
         checkbox.type = "checkbox";
         checkbox.onchange = updateProgress;
-
         span.textContent = ingredient;
 
         label.appendChild(checkbox);
@@ -1645,7 +2061,7 @@ function showMealDetails(meal) {
         ingredientsList.appendChild(li);
     });
 
-    (meal.steps || []).forEach((step, index) => {
+    (displayMeal.steps || []).forEach((step, index) => {
         const li = document.createElement("li");
         const label = document.createElement("label");
         const checkbox = document.createElement("input");
@@ -1653,7 +2069,6 @@ function showMealDetails(meal) {
 
         checkbox.type = "checkbox";
         checkbox.onchange = updateProgress;
-
         span.textContent = (index + 1) + ". " + step;
 
         label.appendChild(checkbox);
@@ -1667,7 +2082,9 @@ function showMealDetails(meal) {
     document.getElementById("detailCard").classList.add("show");
     document.getElementById("detailPlaceholder").style.display = "none";
 
-    document.getElementById("details").scrollIntoView({behavior:"smooth"});
+    if (shouldScroll) {
+        document.getElementById("details").scrollIntoView({behavior:"smooth"});
+    }
 }
 
 function openDrawDetails() {
@@ -1688,7 +2105,7 @@ function updateProgress() {
 
     document.getElementById("progressBar").style.width = percentage + "%";
     document.getElementById("progressText").textContent =
-        percentage + "% completed (" + checked + "/" + total + ")";
+        t("completed", percentage, checked, total);
 }
 
 function resetChecklist() {
@@ -1707,12 +2124,12 @@ function markCookingDone() {
     const allChecked = Array.from(boxes).every(box => box.checked);
 
     if (!allChecked) {
-        alert("You still have some ingredients or steps to check! ♡");
+        alert(t("checklistWarning"));
         return;
     }
 
-    alert("Wonderful! You finished cooking " +
-        (currentMeal ? currentMeal.name : "your meal") + "! Enjoy! ♡");
+    const meal = currentMeal ? getLocalizedMeal(currentMeal) : null;
+    alert(t("finished", meal ? meal.name : "your meal"));
 }
 
 /* SEARCH RESULTS */
@@ -1722,10 +2139,11 @@ function showRecipes(recipes) {
     container.innerHTML = "";
 
     if (!recipes || recipes.length === 0) {
-        container.innerHTML = `
-            <div class="no-results" style="grid-column:1/-1">
-                No recipes found. Try adding more ingredients! ♡
-            </div>`;
+        const empty = document.createElement("div");
+        empty.className = "no-results";
+        empty.style.gridColumn = "1/-1";
+        empty.textContent = t("noRecipes");
+        container.appendChild(empty);
         return;
     }
 
@@ -1736,7 +2154,7 @@ function showRecipes(recipes) {
             recipe.description ||
             recipe.summary ||
             recipe.content ||
-            "Discover this recipe online.";
+            t("genericDescription");
 
         const url = recipe.url || recipe.link || "#";
         const safeUrl = /^https?:\/\//i.test(url) ? url : "#";
@@ -1763,7 +2181,7 @@ function showRecipes(recipes) {
 
         const tag = document.createElement("span");
         tag.className = "tag";
-        tag.textContent = "Recipe discovery";
+        tag.textContent = t("recipeDiscovery");
         meta.appendChild(tag);
 
         const link = document.createElement("a");
@@ -1771,7 +2189,7 @@ function showRecipes(recipes) {
         link.href = safeUrl;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.textContent = "View Website ↗";
+        link.textContent = t("viewWebsite");
 
         card.appendChild(icon);
         card.appendChild(heading);
@@ -1790,7 +2208,7 @@ async function searchRecipes() {
     const results = document.getElementById("recipeResults");
 
     if (fridgeItems.length === 0) {
-        alert("Your fridge is empty! Please add some ingredients first ♡");
+        alert(t("emptyFridge"));
         return;
     }
 
@@ -1806,11 +2224,11 @@ async function searchRecipes() {
     if (budget) query += " " + budget;
     if (equipment) query += " " + equipment;
 
-    status.textContent = "Finding delicious ideas for you... ♡";
+    status.textContent = t("searching");
 
     results.innerHTML = `
         <div class="loading" style="grid-column:1/-1">
-            🍓 Searching your little kitchen...
+            ${t("searchingMessage")}
         </div>`;
 
     try {
@@ -1835,22 +2253,21 @@ async function searchRecipes() {
 
         if (!Array.isArray(recipes)) recipes = [];
 
-        status.textContent =
-            "Found " + recipes.length + " search results for: " + query;
+        lastSearchResults = recipes;
 
+        status.textContent = t("foundResults", recipes.length, query);
         showRecipes(recipes);
 
     } catch (error) {
         console.error("Recipe search error:", error);
 
-        status.textContent =
-            "Something went wrong. Please check your Spring Boot server.";
+        status.textContent = t("serverError");
 
         results.innerHTML = `
             <div class="no-results" style="grid-column:1/-1">
-                Oops! We couldn't connect to the recipe server. ♡
+                ${t("connectError")}
                 <br><br>
-                Please make sure Spring Boot is running on localhost:8080.
+                ${t("serverHelp")}
             </div>`;
     }
 }
@@ -1860,6 +2277,8 @@ async function searchRecipes() {
 function renderAll() {
     renderIngredients();
     renderFridge();
+    translateStaticPage();
+    document.getElementById("languageSelect").value = currentLanguage;
 }
 
 renderAll();
